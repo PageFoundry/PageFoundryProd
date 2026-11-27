@@ -33,12 +33,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${BASE}/en`,
-      lastModified: UPDATED_2026_11_17,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
       url: `${BASE}/consultation`,
       lastModified: UPDATED_2026_11_16,
       changeFrequency: "monthly",

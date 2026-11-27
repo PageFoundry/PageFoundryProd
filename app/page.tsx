@@ -43,14 +43,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: current.title },
     description: current.description,
+    // Kein hreflang und /en nicht im Index: Google zeigte bei der Suche nach
+    // "pagefoundry" trotz korrektem hreflang /en statt / (geprueft 27.11.2026).
+    // /en bleibt fuer Besucher erreichbar und ueber den Footer verlinkt.
     alternates: {
       canonical: url,
-      languages: {
-        de: `${BASE_URL}/`,
-        en: `${BASE_URL}/en`,
-        "x-default": `${BASE_URL}/`,
-      },
     },
+    ...(lang === "en" ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title: current.title,
       description: current.openGraphDescription,
