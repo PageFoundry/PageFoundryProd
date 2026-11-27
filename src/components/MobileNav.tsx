@@ -41,7 +41,7 @@ export default function MobileNav({ isAuthed, isAdmin, isSales = false, labels, 
         aria-expanded={open}
         aria-controls="mobile-navigation"
         onClick={() => setOpen(true)}
-        className="sm:hidden flex flex-col gap-[5px] p-2 border border-pfBorderMid rounded-sm hover:border-pfAccent transition-colors"
+        className="sm:hidden flex flex-col items-center justify-center gap-[5px] p-2 border border-pfBorderMid rounded-sm hover:border-pfAccent transition-colors"
       >
         <span className="block w-4 h-[1px] bg-pfAccent" />
         <span className="block w-4 h-[1px] bg-pfAccent" />
@@ -58,8 +58,8 @@ export default function MobileNav({ isAuthed, isAdmin, isSales = false, labels, 
 
       <aside
         id="mobile-navigation"
-        className={`fixed right-0 top-0 z-[90] flex h-dvh w-full flex-col overflow-y-auto border-l border-white/10 bg-[#050505]/95 shadow-[-28px_0_90px_rgba(0,0,0,0.86)] transition-transform duration-300 ease-out sm:hidden ${
-          open ? "translate-x-0" : "translate-x-full"
+        className={`fixed right-0 top-0 z-[90] flex h-dvh w-full flex-col overflow-y-auto border-l border-white/10 bg-[#050505]/95 shadow-[-28px_0_90px_rgba(0,0,0,0.86)] transition-[transform,visibility] duration-300 ease-out sm:hidden ${
+          open ? "visible translate-x-0" : "invisible translate-x-full"
         }`}
         style={{ backdropFilter: "blur(40px) saturate(150%)", WebkitBackdropFilter: "blur(40px) saturate(150%)" }}
       >

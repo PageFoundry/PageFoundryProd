@@ -9,7 +9,7 @@ export const regionalPricing: ServiceLandingData["pricing"] = {
     price: formatEuro(stage.purchase),
     priceNote: "Kauf, einmalig",
     highlight: stage.id === "gefunden",
-    features: [stage.scope, `Betreut (nur Unternehmen): ${formatEuro(stage.setup)} Einrichtung + ${formatEuro(stage.monthly)}/Monat, 24 Monate`, `${stage.changes} pro Monat; ab Monat 25 ${formatEuro(stage.later)}/Monat (${stage.laterChanges})`],
+    features: [stage.scope, `Betreut (nur Unternehmen): ${formatEuro(stage.setup)} Einrichtung + ${formatEuro(stage.monthly)}/Monat, 24 Monate`, `${stage.changes} pro Monat; ab Monat 25: ${formatEuro(stage.later)}/Monat (${stage.laterChanges})`],
   })),
   footnote: `${taxNoteDe} Alle Stufen: mobil, Kontakt/WhatsApp/Anruf, Karte, Impressum/Datenschutz eingebunden und Basis-SEO. Google-Unternehmensprofil ab Gefunden. ${websiteTermsDe}`,
 };

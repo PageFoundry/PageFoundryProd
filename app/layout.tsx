@@ -128,7 +128,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 <nav aria-label="Leistungen und Regionen" className="mx-auto mb-10 grid max-w-screen-xl gap-8 border-b border-pfBorder pb-10 sm:grid-cols-3">
                   {footerLinkGroups.map((group) => (
                     <div key={group.heading}>
-                      <p className="mb-3 font-mono text-[0.6rem] uppercase tracking-widest text-pfMuted">{group.heading}</p>
+                      <p className="mb-3 font-mono text-[0.7rem] uppercase tracking-widest text-pfMuted">{group.heading}</p>
                       <ul className="grid gap-1">
                         {group.links.map((link) => (
                           <li key={link.href}>
@@ -143,24 +143,24 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
                 </nav>
               )}
               <div className="max-w-screen-xl mx-auto flex flex-col gap-2 items-center">
-                <span className="font-mono tracking-widest uppercase text-[0.6rem] text-pfMuted">
+                <span className="font-mono tracking-widest uppercase text-[0.7rem] text-pfMuted">
                   © {new Date().getFullYear()} PageFoundry
                 </span>
-                <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 font-mono text-[0.6rem] tracking-widest uppercase">
+                <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 font-mono text-[0.7rem] tracking-widest uppercase">
                   <a href="mailto:admin@pagefoundry.de" className="hover:text-pfAccent transition-colors">admin@pagefoundry.de</a>
                   <a href="tel:+4921928743999" className="hover:text-pfAccent transition-colors">+49 2192 8743999</a>
-                  <span className="block text-xs leading-6 text-pfMuted">{lang === "de" ? "Mein KI-Assistent nimmt an, ich rufe zurück." : "My AI assistant answers; I call you back."}</span>
+                  <span className="self-center text-center text-pfMuted">{lang === "de" ? "Mein KI-Assistent nimmt an, ich rufe zurück." : "My AI assistant answers; I call you back."}</span>
                   <a href="https://wa.me/4915167076918" className="block hover:text-pfAccent transition-colors">WhatsApp</a>
                 </div>
-                <div className="flex gap-6 font-mono text-[0.6rem] tracking-widest uppercase">
-                  <a href="/impressum" className="hover:text-pfAccent transition-colors">{lang === "de" ? "Impressum" : "Imprint"}</a>
-                  <a href="/datenschutz" className="hover:text-pfAccent transition-colors">{lang === "de" ? "Datenschutz" : "Privacy"}</a>
-                  <a href="/agb" className="hover:text-pfAccent transition-colors">{lang === "de" ? "AGB" : "Terms"}</a>
+                <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 font-mono text-[0.7rem] tracking-widest uppercase sm:gap-x-6">
+                  <a href="/impressum" className="justify-center hover:text-pfAccent transition-colors">{lang === "de" ? "Impressum" : "Imprint"}</a>
+                  <a href="/datenschutz" className="justify-center hover:text-pfAccent transition-colors">{lang === "de" ? "Datenschutz" : "Privacy"}</a>
+                  <a href="/agb" className="justify-center hover:text-pfAccent transition-colors">{lang === "de" ? "AGB" : "Terms"}</a>
                   <a
                     href={lang === "de" ? "/en" : "/"}
                     hrefLang={lang === "de" ? "en" : "de"}
                     lang={lang === "de" ? "en" : "de"}
-                    className="hover:text-pfAccent transition-colors"
+                    className="justify-center hover:text-pfAccent transition-colors"
                   >
                     {lang === "de" ? "English" : "Deutsch"}
                   </a>

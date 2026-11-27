@@ -1,6 +1,7 @@
 import Link from "next/link";
 import clsx from "clsx";
 import { WHATSAPP_URL } from "@/components/JsonLd";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 interface Props {
   heading: string;
@@ -19,7 +20,7 @@ export default function ServiceCTA({ heading, text, consultationHref, compact = 
     <section className={clsx("relative flex items-center overflow-hidden px-6 py-24 text-center md:px-10", !compact && "min-h-[32rem] md:min-h-[40rem] md:py-32")}>
       {!compact && <>
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-pfAccentDim md:h-[38rem] md:w-[38rem]" />
-        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[16rem] w-[16rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-pfBorderAccent md:h-[26rem] md:w-[26rem]" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[16rem] w-[16rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-pfAccent/20 md:h-[26rem] md:w-[26rem]" />
       </>}
       <div className="relative mx-auto w-full max-w-4xl">
         <h2 className={clsx("mx-auto max-w-3xl font-display text-5xl leading-none text-pfText md:text-7xl", compact && "text-balance")}>{heading}</h2>
@@ -28,7 +29,7 @@ export default function ServiceCTA({ heading, text, consultationHref, compact = 
           <Link href={consultationHref ?? "/consultation"} className={clsx("btn-accent", actionClass)}>
             Kostenlose Beratung buchen →
           </Link>
-          <a href={whatsappHref ?? WHATSAPP_URL} className={clsx("btn-outline", actionClass)}>WhatsApp</a>
+          <a href={whatsappHref ?? WHATSAPP_URL} className={clsx("btn-outline", actionClass)}><WhatsAppIcon />WhatsApp</a>
           {!compact && <a href="tel:+4921928743999" className="btn-outline">
             Telefon: 02192 8743999
           </a>}

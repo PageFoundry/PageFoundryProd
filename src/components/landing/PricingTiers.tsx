@@ -79,11 +79,11 @@ export default function PricingTiers({ label, heading, tiers, footnote, image, c
           <h2 className="font-display text-5xl leading-none text-pfText md:text-7xl">{heading}</h2>
         </div>
 
-        <div className={clsx("grid", cols, centered ? "gap-5" : "gap-px overflow-hidden rounded-3xl bg-pfBorder")}>
+        <div className={clsx("grid", cols, centered ? "gap-5" : "gap-px overflow-hidden rounded-3xl bg-pfBorder p-px")}>
           {tiers.map((tier) => centered ? <OfferCard key={tier.name} tier={tier} /> : (
             <div
               key={tier.name}
-              className={clsx("flex flex-col gap-4 bg-pfSurface p-8", tier.highlight && "ring-1 ring-inset ring-pfBorderAccent", centered && "lg:row-span-3 lg:grid lg:grid-rows-subgrid")}
+              className={clsx("flex flex-col gap-4 bg-pfSurface p-8", tier.highlight && "ring-1 ring-inset ring-pfBorderAccent", !image && "lg:row-span-3 lg:grid lg:grid-rows-subgrid")}
             >
               <span className={clsx("font-display text-3xl leading-none text-pfText", centered && "text-balance")}>{tier.name}</span>
               <div className={clsx("flex flex-wrap items-baseline gap-2", centered && "justify-center")}>
@@ -123,7 +123,7 @@ export default function PricingTiers({ label, heading, tiers, footnote, image, c
         </div>
 
         {footnote && (
-          <p className={clsx("mt-6 text-pfMuted", centered ? "mx-auto max-w-4xl text-sm leading-7" : "max-w-3xl font-mono text-[0.72rem] leading-6")}>{footnote}</p>
+          <p className={clsx("mt-6 text-pfMuted", centered ? "mx-auto max-w-4xl text-sm leading-7" : "max-w-3xl text-sm leading-7")}>{footnote}</p>
         )}
       </div>
     </section>

@@ -3,6 +3,7 @@ import clsx from "clsx";
 import type { ReactNode } from "react";
 import PricingTiers, { type PricingTier } from "./PricingTiers";
 import ServiceCTA from "./ServiceCTA";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import JsonLd, { getBreadcrumbSchema, getFaqSchema, whatsappHref, type BreadcrumbTrail } from "@/components/JsonLd";
 
 export interface ServiceLandingData {
@@ -83,7 +84,7 @@ export default function ServiceLanding({
             <Link href={data.consultationHref ?? "/consultation"} className={clsx("btn-accent", actionClass)}>
               {data.heroActionLabel ?? "Kostenlose Beratung buchen"} →
             </Link>
-            <a href={whatsapp} className={clsx("btn-outline", actionClass)}>WhatsApp</a>
+            <a href={whatsapp} className={clsx("btn-outline", actionClass)}><WhatsAppIcon />WhatsApp</a>
             {!centered && <a href="tel:+4921928743999" className="btn-outline">
               Telefon: 02192 8743999
             </a>}
@@ -123,7 +124,7 @@ export default function ServiceLanding({
               {data.steps.heading}
             </h2>
           </div>
-          <div className={clsx("grid gap-px overflow-hidden rounded-3xl bg-pfBorder", centered ? "md:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3")}>
+          <div className={clsx("grid gap-px overflow-hidden rounded-3xl bg-pfBorder", centered ? "md:grid-cols-3" : "p-px sm:grid-cols-2 lg:grid-cols-3")}>
             {data.steps.items.map((step, index) => (
               <article key={step.title} className={clsx("min-h-56 bg-pfSurface p-8", centered && "md:row-span-3 md:grid md:grid-rows-subgrid")}>
                 <div className="font-display text-7xl leading-none text-pfAccent/70">
@@ -154,7 +155,7 @@ export default function ServiceLanding({
             ))}
           </div>
           {data.included.note && (
-            <p className={clsx("mt-6 text-pfMuted", centered ? "mx-auto max-w-4xl text-sm leading-7" : "max-w-3xl font-mono text-[0.72rem] leading-6")}>
+            <p className={clsx("mt-6 text-pfMuted", centered ? "mx-auto max-w-4xl text-sm leading-7" : "max-w-3xl text-sm leading-7")}>
               {data.included.note}
             </p>
           )}

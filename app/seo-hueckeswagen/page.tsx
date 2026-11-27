@@ -90,7 +90,7 @@ const data: ServiceLandingData = {
         features: ["Bis zu 5 Seiten mit Kontaktformular", "Lokale SEO-Grundlage", "Google-Unternehmensprofil eingerichtet"],
         alternative: {
           price: "390 € Einrichtung + 79 €/Monat",
-          note: "Nur für Unternehmen · 24 Monate. 4 Änderungen / 45 Min pro Monat; ab Monat 25 39 €/Monat mit 15 Min.",
+          note: "Nur für Unternehmen · 24 Monate. 4 Änderungen / 45 Min pro Monat; ab Monat 25: 39 €/Monat mit 15 Min.",
           href: "/consultation?package=gefunden&modell=betreut&lang=de",
         },
         cta: { label: "Website besprechen", href: "/consultation?package=gefunden&modell=kauf&lang=de" },
