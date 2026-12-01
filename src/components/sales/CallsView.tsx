@@ -61,6 +61,7 @@ export default function CallsView({ repName }: { repName: string }) {
   const [active, setActive] = useState<{ target: Target; attempt: Attempt } | null>(null);
   const [showDone, setShowDone] = useState(false);
   const [filter, setFilter] = useState<"ALL" | WorldId>("ALL");
+  const [branchFilter, setBranchFilter] = useState<string>("ALL");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const drafts = DRAFTS;
 
@@ -94,7 +95,14 @@ export default function CallsView({ repName }: { repName: string }) {
   const worlds = (["WEBSITE", "WACHE", "SICHTBAR"] as WorldId[]).filter((w) => open.some((e) => e.world === w));
   // Ist die gewaehlte Welt leer geworden, wieder alle zeigen (sonst wirkt die Liste leer).
   const activeFilter = filter !== "ALL" && !worlds.includes(filter) ? "ALL" : filter;
-  const shown = activeFilter === "ALL" ? open : open.filter((e) => e.world === activeFilter);
+  const inWorld = activeFilter === "ALL" ? open : open.filter((e) => e.world === activeFilter);
+  // Branchen der gewaehlten Welt (ohne erkannte Branche -> "Sonstige"), nach Anzahl sortiert
+  const branchKey = (e: Entry) => e.branchLabel || "Sonstige";
+  const branchCounts = new Map<string, number>();
+  for (const e of inWorld) branchCounts.set(branchKey(e), (branchCounts.get(branchKey(e)) || 0) + 1);
+  const branches = [...branchCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "de")).map(([k]) => k);
+  const activeBranch = branchFilter !== "ALL" && !branchCounts.has(branchFilter) ? "ALL" : branchFilter;
+  const shown = activeBranch === "ALL" ? inWorld : inWorld.filter((e) => branchKey(e) === activeBranch);
 
   return (
     <div className="space-y-8">
@@ -158,12 +166,32 @@ export default function CallsView({ repName }: { repName: string }) {
                 })}
               </div>
             )}
+            {branches.length > 1 && (
+              <div className="mb-3 flex flex-wrap gap-2" role="tablist" aria-label="Nach Branche filtern">
+                {["ALL", ...branches].map((b) => {
+                  const n = b === "ALL" ? inWorld.length : branchCounts.get(b) || 0;
+                  const on = activeBranch === b;
+                  return (
+                    <button
+                      key={b}
+                      type="button"
+                      role="tab"
+                      aria-selected={on}
+                      onClick={() => setBranchFilter(b)}
+                      className={`rounded-sm border px-3 py-1.5 text-[0.7rem] ${on ? "border-pfBorderAccent bg-pfAccentDim text-pfAccent" : "border-pfBorder text-pfSubtle hover:border-pfBorderAccent"}`}
+                    >
+                      {b === "ALL" ? "Alle Branchen" : b} · {n}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
             {open.length === 0 ? (
               <p className="text-pfSubtle">Alle Kontakte für heute sind erledigt. Morgen gibt es eine neue Liste.</p>
             ) : (
               <ul className="space-y-3">
                 {shown.map((e) => (
-                  <EntryCard key={`${activeFilter}-${e.id}`} entry={e} first={e.id === shown[0]?.id} onAttempt={(attempt) => setActive({ target: { kind: "entry", entry: e }, attempt })} onChanged={load} />
+                  <EntryCard key={`${activeFilter}-${activeBranch}-${e.id}`} entry={e} first={e.id === shown[0]?.id} onAttempt={(attempt) => setActive({ target: { kind: "entry", entry: e }, attempt })} onChanged={load} />
                 ))}
               </ul>
             )}
