@@ -121,24 +121,62 @@ export const CROSS_SELL: Record<"telefon" | "software", { title: string; sheet: 
 
 export type Branch =
   | "gastro" | "hotel" | "handwerk" | "bau" | "beauty" | "gesundheit" | "pflege" | "auto" | "handel" | "immobilien"
-  | "beratung" | "logistik" | "reinigung" | "bestattung" | "freizeit" | "dienstleistung";
+  | "beratung" | "logistik" | "reinigung" | "bestattung" | "freizeit" | "dienstleistung"
+  | "agentur" | "it" | "industrie" | "landwirtschaft" | "verein";
+
+// Overture-Kategorien sind snake_case ("family_practice", "it_service_and_computer_repair").
+// t(): ganzes Teilwort, p(): Teilwort-Anfang. Kein freier Teilstring mehr (vorher traf "pub"
+// auch "publishing", "inn" auch "dinner"). Reihenfolge = Vorrang (spezifisch vor allgemein).
+const esc = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const t = (...w: string[]) => new RegExp(`(^|_)(${w.map(esc).join("|")})(_|$)`);
+const p = (...w: string[]) => new RegExp(`(^|_)(${w.map(esc).join("|")})`);
 
 const BRANCH_RULES: Array<[Branch, RegExp]> = [
-  ["pflege", /(home_health|nursing|senior|elder|assisted_living|caregiver)/],
-  ["hotel", /(hotel|motel|inn|guest_house|bed_and_breakfast|hostel|lodging|holiday_park|campground)/],
-  ["gastro", /(restaurant|cafe|coffee|bakery|bar\b|pub|bistro|brewery|pizza|food|catering|butcher|ice_cream|confectionery|winery|beer)/],
-  ["bau", /(construction|contractor|demolition|scaffolding|excavation|masonry|concrete|drywall|structural)/],
-  ["handwerk", /(roofing|plumbing|electrician|hvac|painting|carpenter|flooring|tiling|glass|locksmith|landscaping|gardener|metal|welding|joinery|window|door|heating|chimney|solar|insulation|upholster|cabinet|handyman|plaster)/],
-  ["reinigung", /(cleaning|janitorial|laundry|dry_clean|pest_control)/],
-  ["beauty", /(hair|barber|beauty|nail|cosmetic|massage|spa\b|tattoo|piercing|tanning|eyelash|waxing|makeup)/],
-  ["gesundheit", /(doctor|dental|dentist|physical_therapy|physiotherap|psychotherap|clinic|medical|veterinar|optometr|optician|hearing|pharmacy|chiropract|osteopath|naturopath|alternative_medicine|speech_therap|occupational_therap|midwife|orthodont)/],
-  ["auto", /(automotive|auto_|car_|tire|motorcycle|driving_school|towing)/],
-  ["immobilien", /(real_estate|property_management|apartment_agent|housing)/],
-  ["logistik", /(freight|logistics|trucking|courier|mover|moving|shipping|warehouse|transport)/],
-  ["bestattung", /(funeral|cemetery|crematorium|monument)/],
-  ["beratung", /(tax|accountant|accounting|attorney|lawyer|law_firm|legal|notary|consult|insurance|financial|architect|engineering)/],
-  ["handel", /(store|shop|boutique|florist|retail|jewel|optic|furniture|bookstore|gift|clothing|shoe|bicycle|market)/],
-  ["freizeit", /(gym|fitness|yoga|dance|sport|school|tutor|music|photograph|event|dj\b|pet_|dog_)/],
+  // Pflege vor Gesundheit
+  ["pflege", p("home_health", "nursing", "senior", "elder", "assisted_living", "caregiver", "hospice", "outpatient_care", "retirement_home")],
+  ["bestattung", p("funeral", "cemetery", "crematorium", "monument")],
+  // Kfz (Vertragshaendler "auto_dealer" filtert schon der Import)
+  ["auto", p("automotive", "auto_", "car_", "tire", "motorcycle", "driving_school", "towing", "vehicle", "truck_dealer", "forklift", "trailer_rental", "recreational_vehicle", "truck_repair", "emissions_inspection", "mobile_dent", "trailer_dealer", "boat_dealer", "scooter_dealer", "brake")],
+  ["hotel", p("hotel", "motel", "guest_house", "bed_and_breakfast", "hostel", "lodging", "holiday_park", "campground", "resort", "cottage", "vacation_rental")],
+  ["hotel", t("inn")],
+  ["gastro", p("restaurant", "cafe", "coffee", "bakery", "bistro", "brewery", "pizza", "food", "catering", "caterer", "butcher", "ice_cream", "confectionery", "winery", "beer", "diner", "steakhouse", "snack", "imbiss", "gastropub", "lounge", "tea_room", "chocolatier")],
+  ["gastro", t("bar", "pub")],
+  ["bau", p("construction", "contractor", "demolition", "scaffolding", "excavation", "masonry", "concrete", "drywall", "structural", "home_developer", "well_drilling", "stucco")],
+  ["handwerk", p("roofing", "plumbing", "electrician", "hvac", "painting", "carpenter", "flooring", "tiling", "glass", "locksmith", "landscaping", "gardener",
+    "metal", "welding", "joinery", "window", "door", "heating", "chimney", "solar", "insulation", "upholster", "cabinet", "handyman", "plaster",
+    "bathroom_remodeling", "kitchen_remodeling", "remodeling", "tree_service", "powder_coating", "sign_making", "fence", "awning", "elevator_service",
+    "goldsmith", "tailor", "sewing", "mobile_phone_repair", "appliance_repair", "bike_repair", "home_service", "fire_protection", "security_systems",
+    "home_security", "home_inspector", "3d_printing", "shoe_repair", "watch_repair", "key_", "blacksmith", "stone_mason", "welder", "turnery", "knife_sharpening", "bookbinding", "pressure_washing", "fire_and_water_damage", "blueprinter")],
+  ["reinigung", p("cleaning", "janitorial", "laundry", "dry_clean", "pest_control", "recycling", "waste")],
+  ["beauty", p("hair", "barber", "beauty", "nail", "cosmetic", "massage", "tattoo", "piercing", "tanning", "eyelash", "waxing", "makeup", "esthetician", "sauna", "wellness")],
+  ["beauty", t("spa")],
+  ["gesundheit", p("doctor", "dental", "dentist", "physical_therapy", "physiotherap", "psychotherap", "clinic", "medical", "veterinar", "optometr", "optician",
+    "hearing", "pharmacy", "chiropract", "osteopath", "naturopath", "alternative_medicine", "speech_therap", "occupational_therap", "midwife", "orthodont",
+    "family_practice", "internal_medicine", "psycholog", "psychiatr", "child_psychiatr", "podiatr", "foot_care", "nutrition", "health", "obstetric",
+    "gynecolog", "ophthalmolog", "dermatolog", "neurolog", "orthoped", "urolog", "otolaryngolog", "ear_nose", "cardiolog", "radiolog", "surgery",
+    "laborator", "patholog", "hypnotherap", "reiki", "homeopath", "acupunct", "occupational_medicine", "ambulance", "physician", "therap", "rehabilitation", "addiction_rehabilitation", "diagnostic", "pain_management", "anesthesiolog", "gastroenterolog", "maternity", "weight_loss")],
+  ["gesundheit", t("counseling", "family_counseling", "marriage_or_relationship_counseling")],
+  ["immobilien", p("real_estate", "property_management", "apartment", "housing", "condominium", "storage_facility", "coworking")],
+  ["logistik", p("freight", "logistics", "trucking", "courier", "mover", "moving", "shipping", "warehouse", "transport", "distribution_service", "import_export", "exporter", "limo_service", "taxi")],
+  ["it", p("information_technology", "it_service", "software", "web_hosting", "internet_service", "telecommunication", "telephone_service", "automation_service", "computer", "data_")],
+  ["agentur", p("advertising", "media_agency", "marketing", "web_design", "graphic_design", "design_service", "interior_design", "product_design", "printing_service",
+    "commercial_printer", "video_film", "broadcasting", "media_news", "radio_station", "media_service", "talent_agency", "b2b_promotional", "photograph", "public_relations", "publisher", "animation_studio", "theatrical_production")],
+  ["industrie", p("manufactur", "industrial", "plastics", "machinery", "chemical", "steel", "pharmaceutical_company", "biotechnology", "energy_company", "b2b_energy",
+    "wholesale", "wholesaler", "supplier", "electrical_wholesaler", "machine_and_tool", "sawmill", "commercial_industrial", "b2b_water", "environmental")],
+  ["landwirtschaft", p("farm", "forestry", "agricultur", "livestock", "horse", "equestrian", "firewood", "vineyard", "nursery_and_garden")],
+  ["verein", p("social_club", "choir", "soccer_club", "martial_arts_club", "sports_club", "club_")],
+  ["verein", t("club", "association", "band_orchestra_symphony")],
+  ["beratung", p("tax", "accountant", "accounting", "bookkeep", "attorney", "lawyer", "law_firm", "legal", "notary", "consult", "insurance", "financial", "architect",
+    "engineer", "civil_engineer", "land_surveying", "professional_service", "b2b_business_management", "b2b_human_resource", "employment_agency", "temp_agency",
+    "appraisal", "translation", "translating", "life_coach", "health_coaching", "career_counseling", "trusts", "divorce", "criminal_defense", "mediator",
+    "private_investigation", "investment", "holding_company", "typing_service", "b2b_service", "occupational_safety")],
+  ["handel", p("store", "shop", "boutique", "florist", "retail", "jewel", "optic", "furniture", "bookstore", "gift", "clothing", "shoe", "bicycle", "market",
+    "kiosk", "greengrocer", "delicatessen", "gold_buyer", "lottery", "business_office_supplies", "auction_house", "e_commerce", "beverage_supplier", "fishmonger", "coin_dealer")],
+  ["freizeit", p("gym", "fitness", "yoga", "pilates", "dance", "sport", "school", "tutor", "music", "event", "pet_", "dog_", "child_care", "day_care", "travel",
+    "tour_operator", "sightseeing", "bus_tour", "artist", "art_gallery", "wedding", "magician", "recording", "performing_arts", "theatre", "theater", "festival",
+    "casino", "golf", "swimming", "meditation", "museum", "cinema", "movie", "nightlife", "escape_room", "bowling", "riding", "amusement_park", "scuba", "archery", "shooting_range", "tennis", "badminton", "handball", "pool_hall", "zoo", "vocal_coach", "circus", "hiking")],
+  ["freizeit", t("dj", "dj_service")],
+  ["dienstleistung", p("security_service", "rental_service", "party_equipment", "machine_and_tool_rental", "service")],
 ];
 
 export function branchOfCategory(category: string | null | undefined, alt: string[] = []): Branch | null {
@@ -153,12 +191,13 @@ export function branchOfCategory(category: string | null | undefined, alt: strin
 export const BRANCH_LABEL: Record<Branch, string> = {
   gastro: "Gastronomie", hotel: "Hotel & Pension", handwerk: "Handwerk", bau: "Bau", beauty: "Friseur & Kosmetik",
   gesundheit: "Praxis & Gesundheit", pflege: "Pflege", auto: "Kfz", handel: "Einzelhandel", immobilien: "Immobilien",
-  beratung: "Beratung & Kanzlei", logistik: "Transport & Logistik", reinigung: "Reinigung", bestattung: "Bestattung",
-  freizeit: "Freizeit & Bildung", dienstleistung: "Dienstleistung",
+  beratung: "Beratung & Kanzlei", logistik: "Transport & Logistik", reinigung: "Reinigung & Entsorgung", bestattung: "Bestattung",
+  freizeit: "Freizeit & Bildung", dienstleistung: "Dienstleistung", agentur: "Agentur & Medien", it: "IT & Telekom",
+  industrie: "Industrie & Großhandel", landwirtschaft: "Landwirtschaft", verein: "Verein",
 };
 
 const TELEFON_BRANCHES = new Set<Branch>(["handwerk", "bau", "beauty", "gesundheit", "immobilien", "auto"]);
-const SOFTWARE_BRANCHES = new Set<Branch>(["pflege", "logistik", "reinigung", "bau"]);
+const SOFTWARE_BRANCHES = new Set<Branch>(["pflege", "logistik", "reinigung", "bau", "industrie"]);
 
 /** Zusatzverkauf-Kennzeichen (nie Anrufgrund). */
 export function crossSellFor(world: WorldId, branch: Branch | null, opts: { seoFinding?: boolean } = {}): CrossSell[] {
@@ -187,7 +226,7 @@ const FIG: Record<string, TrainingFigure> = {
 };
 
 const FIGURE_BY_WORLD: Record<WorldId, Partial<Record<Branch, string>>> = {
-  WEBSITE: { gastro: "baecker", gesundheit: "physio", pflege: "physio", auto: "autohaus", beratung: "it-boss", dienstleistung: "it-boss" },
+  WEBSITE: { gastro: "baecker", gesundheit: "physio", pflege: "physio", auto: "autohaus", beratung: "it-boss", dienstleistung: "it-boss", it: "it-boss", agentur: "it-boss" },
   WACHE: { hotel: "pension", gastro: "pension", handel: "roesterei", beratung: "kanzlei" },
   SICHTBAR: { gesundheit: "zahnarzt", beratung: "steuer", hotel: "hotel", gastro: "hotel" },
 };

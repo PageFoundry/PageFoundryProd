@@ -70,6 +70,18 @@ test("Branchen, Zusatzverkauf, Uebungsfigur, Termine", () => {
   assert.equal(branchOfCategory("roofing"), "handwerk");
   assert.equal(branchOfCategory("dental_clinic"), "gesundheit");
   assert.equal(branchOfCategory("home_health_care"), "pflege");
+  // Erweiterte Zuordnung (2026-12-01): Teilwort-Grenzen, neue Branchen
+  assert.equal(branchOfCategory("family_practice"), "gesundheit");
+  assert.equal(branchOfCategory("publisher"), "agentur", "'pub' trifft nur das ganze Wort");
+  assert.equal(branchOfCategory("pub"), "gastro");
+  assert.equal(branchOfCategory("dinner_theater"), "freizeit", "'inn' trifft nicht 'dinner'");
+  assert.equal(branchOfCategory("information_technology_company"), "it");
+  assert.equal(branchOfCategory("manufacturer"), "industrie");
+  assert.equal(branchOfCategory("social_club"), "verein");
+  assert.equal(branchOfCategory("farm"), "landwirtschaft");
+  assert.equal(branchOfCategory("brake_service_and_repair"), "auto");
+  assert.equal(branchOfCategory("engineering_service"), "beratung");
+  assert.equal(branchOfCategory("retirement_home"), "pflege");
   assert.deepEqual(crossSellFor("WEBSITE", "handwerk"), ["telefon"]);
   assert.deepEqual(crossSellFor("WACHE", "pflege", { seoFinding: true }), ["software", "sichtbar"]);
   assert.equal(trainingFigure("SICHTBAR", "gesundheit")?.id, "zahnarzt");
