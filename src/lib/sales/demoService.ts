@@ -197,14 +197,16 @@ export async function sendDemoToCustomer(actor: JwtPayload, id: string, message:
   for (let i = 0; i < 3; i++) followUp = nextWorkdayMorning(followUp);
   await prisma.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM "SalesLead" WHERE id = ${d.salesLead.id} FOR UPDATE`;
-    const lead = await tx.salesLead.findUniqueOrThrow({ where: { id: d.salesLead.id }, select: { status: true } });
+    const lead = await tx.salesLead.findUniqueOrThrow({ where: { id: d.salesLead.id }, select: { status: true, phoneNorm: true } });
     if (lead.status === "WON" || lead.status === "LOST") return;
+    // Anlass des Nachfass-Anrufs: die versendete Demo (an diese Nummer). Ersetzt eine aeltere Rueckrufzusage.
+    const binding = { callbackLogId: `demo:${id}`, callbackPhone: lead.phoneNorm };
     const updated = await tx.callTask.updateMany({
       where: { salesLeadId: d.salesLead.id, state: { not: "CANCELLED" } },
-      data: { kind: "CALLBACK", nextAttemptAt: followUp, failedAttempts: 0, state: "OPEN" },
+      data: { kind: "CALLBACK", nextAttemptAt: followUp, failedAttempts: 0, state: "OPEN", ...binding },
     });
     if (updated.count === 0 && !(await tx.callTask.findUnique({ where: { salesLeadId: d.salesLead.id }, select: { id: true } }))) {
-      await tx.callTask.create({ data: { salesLeadId: d.salesLead.id, ownerId: actor.sub, kind: "CALLBACK", nextAttemptAt: followUp, failedAttempts: 0, state: "OPEN" } });
+      await tx.callTask.create({ data: { salesLeadId: d.salesLead.id, ownerId: actor.sub, kind: "CALLBACK", nextAttemptAt: followUp, failedAttempts: 0, state: "OPEN", ...binding } });
     }
   });
   return prisma.demoRequest.findUniqueOrThrow({ where: { id }, select: demoSelect });

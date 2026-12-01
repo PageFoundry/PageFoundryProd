@@ -215,7 +215,9 @@ test("Folgen eines Protokolls: Status nur aufwaerts, Sperre dominiert, Wiedervor
 });
 
 test("Reservierungsschluessel und Outreach-Abgleich", () => {
-  assert.deepEqual(claimKeys({ leadfinderId: "x", phoneNorm: "+49211", website: "https://www.Firma.de/a", emailNorm: "a@firma.de" }), ["lf:x", "ph:+49211", "host:firma.de", "mail:a@firma.de"]);
+  assert.deepEqual(claimKeys({ ids: ["x"], phones: ["+49211"], website: "https://www.Firma.de/a", emails: ["a@firma.de"] }), ["host:firma.de", "lf:x", "mail:a@firma.de", "ph:+49211"]);
+  // Plattformprofil ergibt keinen host:-Schluessel; mehrere IDs/Nummern alle reserviert
+  assert.deepEqual(claimKeys({ ids: ["ov:1", "lf9"], phones: ["+49211", "+49212"], website: "https://www.gelbeseiten.de/gsbiz/abc", emails: [] }), ["lf:lf9", "lf:ov:1", "ph:+49211", "ph:+49212"]);
   assert.equal(outreachEmailKey("Max.Muster+news@Firma.de"), "maxmuster@firma.de");
   const ex = { leadfinderIds: new Set(["lf1"]), domains: new Set(["firma.de"]), emails: new Set(["maxmuster@x.de"]) };
   assert.equal(isOutreachExcluded(ex, { leadfinderId: "lf1" }), true);

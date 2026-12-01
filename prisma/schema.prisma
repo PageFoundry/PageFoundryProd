@@ -532,18 +532,22 @@ model SalesLead {
   ownerId String
   owner   User   @relation("SalesLeadOwner", fields: [ownerId], references: [id], onDelete: Restrict)
 
-  companyName  String  @db.VarChar(200)
-  contactName  String? @db.VarChar(200)
-  email        String? @db.VarChar(320)
-  phone        String? @db.VarChar(50)
-  website      String? @db.VarChar(512)
-  websiteHost  String? @unique @db.VarChar(255)
-  emailNorm    String? @unique @db.VarChar(320)
+  companyName    String     @db.VarChar(200)
+  contactName    String?    @db.VarChar(200)
+  email          String?    @db.VarChar(320)
+  phone          String?    @db.VarChar(50)
+  website        String?    @db.VarChar(512)
+  websiteHost    String?    @unique @db.VarChar(255)
+  emailNorm      String?    @unique @db.VarChar(320)
   // E.164 (+49...). Teil des Lead-Schutzes; ungueltige Nummern bleiben null.
-  phoneNorm    String? @unique @db.VarChar(20)
+  phoneNorm      String?    @unique @db.VarChar(20)
   // Herkunft aus der Leadfinder-DB (Anrufliste). Dauerhafter Schutz vor Doppelvergabe.
-  leadfinderId String? @unique @db.VarChar(40)
-  notes        String? @db.Text
+  leadfinderId   String?    @unique @db.VarChar(40)
+  notes          String?    @db.Text
+  // Anrufliste nach Welten (2026-12): Welt und Anlass des ersten Anrufs, Overture-Ort.
+  world          CallWorld?
+  placeId        String?    @db.VarChar(40)
+  originEvidence Json?
 
   status SalesLeadStatus @default(NEW)
 
@@ -586,6 +590,14 @@ enum CallEntryStatus {
   DONE
   EXPIRED
   BLOCKED
+  RESEARCHED
+}
+
+// Anrufgrund-Welten (Training: Innenstadt / Hotelviertel / Altstadt).
+enum CallWorld {
+  WEBSITE
+  WACHE
+  SICHTBAR
 }
 
 enum CallReached {
@@ -602,6 +614,7 @@ enum CallOutcome {
   OFFER_REQUESTED
   DO_NOT_CALL
   HAS_NEW_WEBSITE
+  APPOINTMENT_BOOKED
 }
 
 enum CallObjection {
@@ -624,19 +637,23 @@ enum CallTaskState {
 }
 
 model CallListBatch {
-  id          String         @id @default(cuid())
-  ownerId     String
-  owner       User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  day         DateTime       @db.Date
-  state       CallBatchState @default(GENERATING)
-  genToken    String?        @db.VarChar(40)
-  leaseUntil  DateTime?
-  targetCount Int
-  actualCount Int            @default(0)
-  keepUntilDone Boolean      @default(false)
-  note        String?        @db.VarChar(500)
-  createdAt   DateTime       @default(now())
-  finishedAt  DateTime?
+  id            String         @id @default(cuid())
+  ownerId       String
+  owner         User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  day           DateTime       @db.Date
+  state         CallBatchState @default(GENERATING)
+  genToken      String?        @db.VarChar(40)
+  leaseUntil    DateTime?
+  targetCount   Int
+  actualCount   Int            @default(0)
+  keepUntilDone Boolean        @default(false)
+  // Festgehaltene Liste gilt nur bis vor diesen Berliner Tag (null = unbegrenzt).
+  pinnedUntil   DateTime?      @db.Date
+  // Datenquelle der Liste: "leadfinder" | "overture"
+  source        String?        @db.VarChar(20)
+  note          String?        @db.VarChar(500)
+  createdAt     DateTime       @default(now())
+  finishedAt    DateTime?
 
   entries CallListEntry[]
 
@@ -644,26 +661,31 @@ model CallListBatch {
 }
 
 model CallListEntry {
-  id           String          @id @default(cuid())
-  batchId      String
-  batch        CallListBatch   @relation(fields: [batchId], references: [id], onDelete: Cascade)
-  leadfinderId String          @db.VarChar(40)
-  rank         Int
-  tier         CallTier
-  reasonText   String          @db.VarChar(500)
-  siteCheck    Json?
-  companyName  String          @db.VarChar(200)
-  phoneNorm    String          @db.VarChar(20)
-  website      String?         @db.VarChar(512)
-  email        String?         @db.VarChar(320)
-  plz          String?         @db.VarChar(10)
-  city         String?         @db.VarChar(120)
-  isMobile     Boolean         @default(false)
-  sourceScanAt DateTime?
-  status       CallEntryStatus @default(OPEN)
-  salesLeadId  String?
-  salesLead    SalesLead?      @relation(fields: [salesLeadId], references: [id], onDelete: SetNull)
-  createdAt    DateTime        @default(now())
+  id            String          @id @default(cuid())
+  batchId       String
+  batch         CallListBatch   @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  leadfinderId  String          @db.VarChar(40)
+  rank          Int
+  tier          CallTier
+  reasonText    String          @db.VarChar(500)
+  siteCheck     Json?
+  companyName   String          @db.VarChar(200)
+  phoneNorm     String          @db.VarChar(20)
+  website       String?         @db.VarChar(512)
+  email         String?         @db.VarChar(320)
+  plz           String?         @db.VarChar(10)
+  city          String?         @db.VarChar(120)
+  isMobile      Boolean         @default(false)
+  sourceScanAt  DateTime?
+  world         CallWorld?
+  branch        String?         @db.VarChar(40)
+  crossSell     String[]        @default([])
+  findingId     String?         @db.VarChar(40)
+  sourceRelease String?         @db.VarChar(20)
+  status        CallEntryStatus @default(OPEN)
+  salesLeadId   String?
+  salesLead     SalesLead?      @relation(fields: [salesLeadId], references: [id], onDelete: SetNull)
+  createdAt     DateTime        @default(now())
 
   attempts CallAttempt[]
 
@@ -677,12 +699,12 @@ model CallListEntry {
 // Eintrag mehrere Schluessel: lf:<leadfinderId>, ph:<E.164>, host:<domain>, mail:<email>.
 // Abgelaufene Claims werden atomar uebernommen (INSERT ... ON CONFLICT ... WHERE).
 model CompanyClaim {
-  key          String   @id @db.VarChar(400)
-  leadfinderId String   @db.VarChar(40)
+  key          String    @id @db.VarChar(400)
+  leadfinderId String    @db.VarChar(40)
   ownerId      String
   entryId      String?
   expiresAt    DateTime?
-  createdAt    DateTime @default(now())
+  createdAt    DateTime  @default(now())
 
   @@index([entryId])
 }
@@ -700,6 +722,12 @@ model CallAttempt {
   taskId        String?
   phoneNorm     String         @db.VarChar(20)
   reasonText    String         @db.VarChar(500)
+  // Bindung des Anlasses (Welt-Liste): Ort, Website und Befund zum Zeitpunkt der Freigabe.
+  world         CallWorld?
+  placeId       String?        @db.VarChar(40)
+  website       String?        @db.VarChar(512)
+  findingId     String?        @db.VarChar(40)
+  evidence      Json?
   confirmedText String         @db.VarChar(300)
   confirmedAt   DateTime       @default(now())
   expiresAt     DateTime
@@ -710,29 +738,34 @@ model CallAttempt {
 }
 
 model CallLog {
-  id               String         @id @default(cuid())
-  attemptId        String         @unique
-  attempt          CallAttempt    @relation(fields: [attemptId], references: [id], onDelete: Cascade)
-  ownerId          String
-  owner            User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  salesLeadId      String
-  salesLead        SalesLead      @relation(fields: [salesLeadId], references: [id], onDelete: Cascade)
-  reached          CallReached
-  contactName      String?        @db.VarChar(200)
-  contactRole      String?        @db.VarChar(120)
-  isDecisionMaker  Boolean?
-  outcome          CallOutcome?
-  callbackAt       DateTime?
-  demoAt           DateTime?
-  painPoint        String?        @db.VarChar(1000)
-  websiteSituation String?        @db.VarChar(1000)
-  budgetRange      String?        @db.VarChar(120)
-  objection        CallObjection?
-  objectionText    String?        @db.VarChar(1000)
-  notes            String?        @db.Text
-  newWebsite       String?        @db.VarChar(512)
-  anonymizedAt     DateTime?
-  createdAt        DateTime       @default(now())
+  id                String         @id @default(cuid())
+  attemptId         String         @unique
+  attempt           CallAttempt    @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  ownerId           String
+  owner             User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  salesLeadId       String
+  salesLead         SalesLead      @relation(fields: [salesLeadId], references: [id], onDelete: Cascade)
+  reached           CallReached
+  contactName       String?        @db.VarChar(200)
+  contactRole       String?        @db.VarChar(120)
+  isDecisionMaker   Boolean?
+  outcome           CallOutcome?
+  callbackAt        DateTime?
+  demoAt            DateTime?
+  painPoint         String?        @db.VarChar(1000)
+  websiteSituation  String?        @db.VarChar(1000)
+  budgetRange       String?        @db.VarChar(120)
+  objection         CallObjection?
+  objectionText     String?        @db.VarChar(1000)
+  notes             String?        @db.Text
+  newWebsite        String?        @db.VarChar(512)
+  appointmentAt     DateTime?
+  appointmentType   String?        @db.VarChar(30)
+  notifiedAt        DateTime?
+  crossSellInterest String[]       @default([])
+  hardParts         String[]       @default([])
+  anonymizedAt      DateTime?
+  createdAt         DateTime       @default(now())
 
   @@index([salesLeadId, createdAt])
   @@index([ownerId, createdAt])
@@ -749,6 +782,9 @@ model CallTask {
   nextAttemptAt  DateTime
   failedAttempts Int           @default(0)
   state          CallTaskState @default(OPEN)
+  // Vereinbarter Rueckruf: Protokoll und Nummer, auf die sich die Vereinbarung bezieht.
+  callbackLogId  String?       @db.VarChar(40)
+  callbackPhone  String?       @db.VarChar(20)
   updatedAt      DateTime      @updatedAt
 
   @@index([ownerId, state, nextAttemptAt])
@@ -804,4 +840,90 @@ model DemoRequest {
   @@index([state, createdAt])
   @@index([requestedById, state])
   @@index([salesLeadId])
+}
+
+// ── Overture-Orte fuer die Anrufliste (2026-12) ─────────────────────────────
+// Import: scripts/overture/run-import.sh (woechentlich). Nur Minimaldaten.
+model SalesPlace {
+  id               String    @id @db.VarChar(40) // "ov:<uuid>"
+  name             String    @db.VarChar(200)
+  category         String    @db.VarChar(80)
+  altCategories    String[]  @default([])
+  website          String?   @db.VarChar(512)
+  websiteHost      String?   @db.VarChar(255) // nur eigene Website (keine Plattform)
+  websiteOverride  String?   @db.VarChar(512) // vom Verkaeufer recherchiert (PlaceVerdict HAS_WEBSITE)
+  platform         String?   @db.VarChar(60)
+  phoneNorm        String    @db.VarChar(20)
+  phones           String[]  @default([])
+  emails           String[]  @default([])
+  isMobile         Boolean   @default(false)
+  plz              String    @db.VarChar(10)
+  city             String?   @db.VarChar(120)
+  confidence       Float
+  sources          String[]  @default([])
+  secondSource     Boolean   @default(false) // mind. eine Quelle ausser Overture/BrightQuery
+  legacyLfIds      String[]  @default([])
+  siteCheckedAt    DateTime? // letzter Vorab-Scan (scripts/sales-prescan.ts)
+  active           Boolean   @default(true)
+  inactiveSince    DateTime?
+  firstSeenRelease String    @db.VarChar(20)
+  lastSeenRelease  String    @db.VarChar(20)
+  updatedAt        DateTime  @updatedAt
+
+  @@index([active, plz])
+  @@index([phoneNorm])
+  @@index([websiteHost])
+}
+
+model SalesPlaceImport {
+  id          String   @id @default(cuid())
+  release     String   @unique @db.VarChar(20)
+  tiles       Int
+  rawRows     Int
+  kept        Int
+  deactivated Int
+  publishedAt DateTime @default(now())
+}
+
+model SalesPlaceImportTile {
+  release String @db.VarChar(20)
+  tileId  String @db.VarChar(8)
+  kept    Int
+
+  @@id([release, tileId])
+}
+
+// Recherche-/Pruefergebnis zu einem Ort (ohne Personendaten). Sperrt oder lenkt die Auswahl.
+// verdict: HAS_WEBSITE | NOT_FOUND | CLOSED | PRIVATE | DATA_CHANGED | NO_FINDING
+model PlaceVerdict {
+  placeId  String     @id @db.VarChar(40)
+  verdict  String     @db.VarChar(20)
+  world    CallWorld?
+  website  String?    @db.VarChar(512)
+  byId     String?
+  at       DateTime   @default(now())
+  dataSeen DateTime? // SalesPlace.updatedAt beim Urteil (DATA_CHANGED gilt nur bis zum naechsten Import-Update)
+}
+
+// Gespeicherter Live-Befund (Wache/Sichtbarkeit). Entry/Attempt verweisen darauf.
+model SiteFinding {
+  id             String    @id @default(cuid())
+  placeId        String?   @db.VarChar(40)
+  url            String    @db.VarChar(512)
+  world          CallWorld
+  reason         String    @db.VarChar(500)
+  data           Json
+  // Stand des Orts (SalesPlace.updatedAt) bei der Pruefung: Befund gilt nur fuer diesen Stand
+  placeUpdatedAt DateTime?
+  checkedAt      DateTime
+  createdAt      DateTime  @default(now())
+
+  @@index([placeId])
+  @@index([checkedAt])
+}
+
+model SalesSetting {
+  key       String   @id @db.VarChar(60)
+  value     String   @db.VarChar(200)
+  updatedAt DateTime @updatedAt
 }

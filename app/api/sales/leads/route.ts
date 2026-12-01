@@ -1,3 +1,4 @@
+import { ownHost } from "@/lib/sales/hosts";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -47,7 +48,7 @@ export async function POST(req: NextRequest) {
         // Manuelle Eingabe im deutschen Portal: nationale 0-Nummern gelten als deutsch.
         phoneNorm: firstValidPhoneDE(v.phone, { assumeDE: true }),
         website: v.website ?? null,
-        websiteHost: normalizeHost(v.website),
+        websiteHost: ownHost(v.website),
         notes: v.notes ?? null,
       },
       select: leadSelect,

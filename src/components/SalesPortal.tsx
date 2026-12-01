@@ -6,6 +6,7 @@ import DemosView from "@/components/sales/DemosView";
 import Handbook from "@/components/sales/Handbook";
 import ContractsView from "@/components/sales/ContractsView";
 import { COMMISSION_MONTHS, commissionFor, SALES_LEAD_STATUSES, SALES_SETTABLE_STATUSES, STATUS_LABELS_DE } from "@/lib/sales/leads";
+import { safeHref } from "@/lib/sales/hosts";
 
 type Status = (typeof SALES_LEAD_STATUSES)[number];
 
@@ -373,8 +374,8 @@ function LeadCard({ lead, isAdmin, onSaved }: { lead: Lead; isAdmin: boolean; on
 
       {open && (
         <div className="mt-4 space-y-3 border-t border-pfBorder pt-4">
-          {lead.website && (
-            <a href={/^https?:\/\//.test(lead.website) ? lead.website : `https://${lead.website}`} target="_blank" rel="noopener noreferrer" className="text-sm text-pfAccent hover:underline">
+          {safeHref(lead.website) && (
+            <a href={safeHref(lead.website)!} target="_blank" rel="noopener noreferrer nofollow" className="text-sm text-pfAccent hover:underline">
               Website öffnen
             </a>
           )}

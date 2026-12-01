@@ -22,3 +22,7 @@ stripe-cli.*
 !.env.test.example
 *.tsbuildinfo
 tests/fixtures/*.db*
+
+# Overture-Import (Anrufliste)
+/logs/
+/scripts/overture/.venv/

@@ -26,8 +26,11 @@ const cand = (id: string, phone: string): LfCandidate => ({
 function deps(over: Partial<GenDeps> = {}): GenDeps {
   return {
     fetchCandidates: async ({ tier }) => (tier === "C" ? [cand(`g1-${stamp}`, "+49 2192 900001"), cand(`g2-${stamp}`, "+49 2192 900002")] : []),
+    fetchPrescanned: async () => [],
     loadExclusions: () => ({ leadfinderIds: new Set(), domains: new Set(), emails: new Set() }),
     checkSite: async () => { throw new Error("darf nicht aufgerufen werden"); },
+    fetchPlaces: async () => [],
+    listSource: async () => "leadfinder",
     now: () => new Date(),
     ...over,
   };

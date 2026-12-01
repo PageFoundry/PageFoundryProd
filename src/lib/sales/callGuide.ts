@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { SalesLeadStatus } from "@prisma/client";
-import { normalizeHost } from "./leads";
+import { ownHost } from "./hosts";
+import { APPOINTMENT_TYPES, CROSS_SELL_IDS, HARD_PARTS } from "./worlds";
 import type { Branch, Tier } from "./ranking";
 
 // Reine Regeln fuer Anrufliste und Gespraechsprotokoll (ohne DB, unit-testbar).
@@ -69,24 +70,57 @@ export const MAX_FAILED_ATTEMPTS = 3;
 export const ATTEMPT_TTL_MS = 2 * 60 * 60 * 1000;
 export const CONFIRM_TEXT = "Anrufgrund geprüft und passend; Gegenüber ist ein Unternehmen (keine Privatperson).";
 
-/** Reservierungsschluessel einer Firma (globale Doppelvergabe-Sperre). */
-export function claimKeys(c: { leadfinderId: string; phoneNorm: string; website?: string | null; emailNorm?: string | null }): string[] {
-  const keys = [`lf:${c.leadfinderId}`, `ph:${c.phoneNorm}`];
-  const host = normalizeHost(c.website);
-  if (host) keys.push(`host:${host}`);
-  if (c.emailNorm) keys.push(`mail:${c.emailNorm}`);
-  return keys;
+/**
+ * Reservierungsschluessel einer Firma (globale Doppelvergabe-Sperre). ids[0] ist der
+ * Haupt-Schluessel (Leadfinder-ID oder "ov:<uuid>"), weitere ids sind Altbezuege. Plattform-
+ * profile ergeben KEINEN host:-Schluessel (sonst sperren sich alle Gelbe-Seiten-Firmen).
+ */
+export function claimKeys(c: { ids: string[]; phones: string[]; website?: string | null; emails?: Array<string | null | undefined> }): string[] {
+  const keys = new Set<string>();
+  for (const id of c.ids) if (id) keys.add(`lf:${id}`);
+  for (const p of c.phones) if (p) keys.add(`ph:${p}`);
+  const host = ownHost(c.website);
+  if (host) keys.add(`host:${host}`);
+  for (const e of c.emails || []) if (e) keys.add(`mail:${e}`);
+  // Feste Reihenfolge: parallele Generatoren sperren ueberlappende Schluessel gleich (kein Deadlock).
+  return [...keys].sort();
 }
 
 // ── Protokoll-Schema ────────────────────────────────────────────────────────
 
 export const REACHED = ["NOT_REACHED", "VOICEMAIL", "WRONG_NUMBER", "REACHED"] as const;
-export const OUTCOMES = ["NO_INTEREST", "CALLBACK", "DEMO_BOOKED", "OFFER_REQUESTED", "DO_NOT_CALL", "HAS_NEW_WEBSITE"] as const;
+export const OUTCOMES = ["NO_INTEREST", "CALLBACK", "DEMO_BOOKED", "APPOINTMENT_BOOKED", "OFFER_REQUESTED", "DO_NOT_CALL", "HAS_NEW_WEBSITE"] as const;
 export const OBJECTIONS = ["PRICE", "NO_TIME", "HAS_PROVIDER", "NO_NEED", "OTHER"] as const;
 export const PACKAGE_INTEREST = ["sichtbar", "gefunden", "gebucht", "unklar"] as const;
 
+/** Berliner Lokalzeit "YYYY-MM-DDTHH:mm" -> UTC. Nicht existierende (Sommerzeit-Luecke) oder
+ *  doppelte Zeiten (Herbst) werden abgelehnt statt still verschoben. */
+export function berlinLocalMinuteToUtc(local: string): Date | null {
+  const m = local.match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})$/);
+  if (!m) return null;
+  const [, day, hh, mm] = m;
+  const [y, mo, d] = day.split("-").map(Number);
+  const guess = Date.UTC(y, mo - 1, d, Number(hh), Number(mm));
+  const hits: number[] = [];
+  for (const offH of [1, 2]) {
+    const t = guess - offH * 3_600_000;
+    const p = berlinParts(t);
+    if (p.day === day && p.hour === Number(hh) && p.minute === Number(mm)) hits.push(t);
+  }
+  return hits.length === 1 ? new Date(hits[0]) : null;
+}
+
 const text = (max: number) => z.string().trim().max(max).optional().transform((v) => (v ? v : undefined));
 const isoDate = z.string().datetime({ offset: true }).transform((v) => new Date(v));
+// Termine: Berliner Lokalzeit vom Formular, serverseitig umgerechnet (Browser-Zeitzone egal).
+const berlinLocal = z.string().trim().transform((v, ctx) => {
+  const d = berlinLocalMinuteToUtc(v);
+  if (!d) {
+    ctx.addIssue({ code: "custom", message: "Ungültige Uhrzeit (Format oder Zeitumstellung)" });
+    return z.NEVER;
+  }
+  return d;
+});
 
 export function callLogSchema(now: Date = new Date()) {
   return z
@@ -98,6 +132,7 @@ export function callLogSchema(now: Date = new Date()) {
       isDecisionMaker: z.boolean().optional(),
       outcome: z.enum(OUTCOMES).optional(),
       callbackAt: isoDate.optional(),
+      callbackLocal: berlinLocal.optional(),
       demoAt: isoDate.optional(),
       painPoint: text(1000),
       websiteSituation: text(1000),
@@ -110,7 +145,13 @@ export function callLogSchema(now: Date = new Date()) {
       demoEmail: z.union([z.literal(""), z.string().trim().email().max(320)]).optional().transform((v) => (v ? v : undefined)),
       demoBriefing: text(4000),
       packageInterest: z.enum(PACKAGE_INTEREST).optional(),
+      // Termin (Wache-Analyse, Sichtbarkeits-Befund, Probeanruf, Software-Erstgespraech)
+      appointmentLocal: berlinLocal.optional(),
+      appointmentType: z.enum(APPOINTMENT_TYPES).optional(),
+      crossSellInterest: z.array(z.enum(CROSS_SELL_IDS)).max(4).optional().transform((v) => [...new Set(v || [])]),
+      hardParts: z.array(z.enum(HARD_PARTS)).max(5).optional().transform((v) => [...new Set(v || [])]),
     })
+    .transform((v) => ({ ...v, callbackAt: v.callbackAt ?? v.callbackLocal }))
     .superRefine((v, ctx) => {
       if (v.reached === "REACHED" && !v.outcome) {
         ctx.addIssue({ code: "custom", path: ["outcome"], message: "Ergebnis des Gesprächs fehlt" });
@@ -130,8 +171,18 @@ export function callLogSchema(now: Date = new Date()) {
           ctx.addIssue({ code: "custom", path: ["demoBriefing"], message: "Kurzbriefing für die Demo fehlt (mind. 20 Zeichen)" });
         }
       }
-      if (v.outcome === "HAS_NEW_WEBSITE" && !normalizeHost(v.newWebsite)) {
-        ctx.addIssue({ code: "custom", path: ["newWebsite"], message: "Neue Website (Domain) fehlt oder ist ungültig" });
+      if (v.outcome === "APPOINTMENT_BOOKED") {
+        if (!v.appointmentType) ctx.addIssue({ code: "custom", path: ["appointmentType"], message: "Art des Termins fehlt" });
+        if (!v.appointmentLocal) ctx.addIssue({ code: "custom", path: ["appointmentLocal"], message: "Termin-Zeitpunkt fehlt" });
+        else if (v.appointmentLocal.getTime() <= now.getTime() || v.appointmentLocal.getTime() > now.getTime() + 120 * 86_400_000) {
+          ctx.addIssue({ code: "custom", path: ["appointmentLocal"], message: "Termin muss in der Zukunft liegen (max. 120 Tage)" });
+        }
+      }
+      if (v.outcome !== "APPOINTMENT_BOOKED" && (v.appointmentType || v.appointmentLocal)) {
+        ctx.addIssue({ code: "custom", path: ["appointmentType"], message: "Termin-Angaben nur bei „Termin vereinbart“" });
+      }
+      if (v.outcome === "HAS_NEW_WEBSITE" && !ownHost(v.newWebsite)) {
+        ctx.addIssue({ code: "custom", path: ["newWebsite"], message: "Neue eigene Website (Domain) fehlt oder ist ungültig – Plattformprofile zählen nicht" });
       }
     });
 }
@@ -167,11 +218,11 @@ export function planLogEffects(
   const block = input.outcome === "DO_NOT_CALL";
 
   let target: SalesLeadStatus = "CONTACTED";
-  if (input.outcome === "DEMO_BOOKED") target = "MEETING";
+  if (input.outcome === "DEMO_BOOKED" || input.outcome === "APPOINTMENT_BOOKED") target = "MEETING";
   if (input.outcome === "OFFER_REQUESTED") target = "OFFER";
   const leadStatus = !closed && STATUS_RANK[target] > (STATUS_RANK[current.leadStatus] ?? 99) ? target : null;
 
-  const newWebsiteHost = input.outcome === "HAS_NEW_WEBSITE" ? normalizeHost(input.newWebsite) : null;
+  const newWebsiteHost = input.outcome === "HAS_NEW_WEBSITE" ? ownHost(input.newWebsite) : null;
 
   let task: TaskEffect;
   if (block || current.blocked) task = { action: "close", state: "CANCELLED" };
@@ -210,6 +261,13 @@ export const GUIDE = {
     NO_NEED: "Danke für die offene Antwort. Darf ich mich in ein paar Monaten noch einmal melden, oder lieber gar nicht mehr?",
     OTHER: "Danke, das notiere ich mir.",
   } as Record<(typeof OBJECTIONS)[number], string>,
+  /** Einstieg je Anruf-Welt. Wache: woertlicher Befund (reasonText) steht direkt darunter. */
+  introFor: (world: "WEBSITE" | "WACHE" | "SICHTBAR", company: string, rep: string) =>
+    ({
+      WEBSITE: `Guten Tag, hier ist ${rep} von PageFoundry. Wir bauen Websites für Betriebe in NRW. Ich habe online keine eigene Website von ${company} gefunden. Ist das bewusst so, oder gibt es eine, die ich übersehen habe?`,
+      WACHE: `Guten Tag, hier ist ${rep} von PageFoundry. Mir ist bei der Website von ${company} etwas aufgefallen, das Sie wissen sollten. Darf ich Ihnen kurz sagen, was?`,
+      SICHTBAR: `Guten Tag, hier ist ${rep} von PageFoundry. Mir ist bei Ihrer Website etwas Technisches aufgefallen, das beeinflusst, wie Google und KI-Suchen Sie finden. Darf ich kurz sagen, was?`,
+    })[world],
   doNotCall: "Wenn das Gegenüber keine Anrufe mehr möchte: sofort zusagen, „Nicht mehr anrufen“ wählen. Das sperrt Telefon UND E-Mail-Werbung.",
 } as const;
 

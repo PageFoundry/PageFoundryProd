@@ -1,6 +1,7 @@
 "use client";
 
 import { cardClass, mono } from "./ui";
+import { TRAINING_URL, WORLDS } from "@/lib/sales/worlds";
 
 type Pkg = { id: string; name: string; description: string; purchase: number; setup: number; monthly: number; changes: string };
 const euro0 = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -25,13 +26,39 @@ export default function Handbook({ repName, packages, taxNote }: { repName: stri
       <section className={cardClass}>
         <H>Dein Arbeitstag in 6 Schritten</H>
         <ol className="space-y-3 text-sm text-pfSubtle">
-          <li><b className="text-pfText">1. „Anrufe heute“ öffnen.</b> Jeden Morgen stehen 30 geprüfte Firmen aus NRW bereit. Die Reihenfolge ist die Priorität: zuerst Firmen mit kaputter Website, dann mit schwacher, dann ohne Website. Fällige Rückrufe stehen ganz oben.</li>
-          <li><b className="text-pfText">2. Kontakt aufklappen, 20 Sekunden vorbereiten.</b> Anrufgrund lesen, „Aktuelle Website ansehen“ bzw. „Neue Website suchen“ klicken. Stimmt der Grund nicht (Firma hat längst eine neue Seite), nicht anrufen, sondern im Gespräch-Fenster „Hat neue Website“ wählen.</li>
-          <li><b className="text-pfText">3. Häkchen setzen, „Anrufen“.</b> Das Häkchen bestätigt: Grund passt, Gegenüber ist ein Unternehmen. Danach öffnet sich das Gesprächsfenster mit Leitfaden; oben tippst du auf die Nummer, dann wählt dein Handy.</li>
+          <li><b className="text-pfText">1. „Anrufe heute“ öffnen.</b> Jeden Morgen stehen 30 Firmen aus NRW bereit, aufgeteilt in drei Welten wie im Training: <b>Website</b> (keine eigene Website), <b>Wache &amp; Rettung</b> (Website kaputt oder schwach, live geprüft) und <b>Sichtbarkeit</b> (Website läuft, aber Google oder KI-Suchen werden ausgesperrt bzw. es fehlt der Seitentitel). Fällige Rückrufe stehen ganz oben.</li>
+          <li><b className="text-pfText">2. Kontakt aufklappen, Anlass belegen.</b> Website-Welt: über „Google-Suche“ und „Google Maps“ nach einer eigenen Website suchen. Gibt es eine, nicht anrufen, sondern „Ohne Anruf abschließen → Hat doch eine Website“. Wache/Sichtbarkeit: Befund lesen, Website ansehen. Der Befund wird vor dem Anruf neu geprüft, wenn er älter als 24 Stunden ist.</li>
+          <li><b className="text-pfText">3. Bestätigen, „Anrufen“.</b> Du bestätigst den Anlass (Website-Suche bzw. Befund) und dass das Gegenüber ein Unternehmen ist. Erst dann erscheint die volle Nummer; oben im Gesprächsfenster tippst du darauf, dann wählt dein Handy. Spickzettel und passende Übungsfigur aus dem Training stehen am Eintrag.</li>
           <li><b className="text-pfText">4. Gespräch führen, direkt protokollieren.</b> Erreicht? Mit wem? Ergebnis? Das dauert 30 Sekunden und ist Pflicht für jeden Anruf. Nicht erreicht → kommt automatisch am nächsten Werktag wieder (max. 3 Versuche).</li>
           <li><b className="text-pfText">5. Demo gewünscht?</b> E-Mail und ein kurzes Briefing eintragen. Fabian bekommt die Anfrage sofort, baut die Demo und meldet sich mit dem Link. Du bekommst eine Mail, der Link erscheint unter „Demos“.</li>
           <li><b className="text-pfText">6. Demo an den Kunden senden.</b> Unter „Demos“ Text prüfen und „An Kunden senden“. Ein Nachfass-Anruf wird automatisch in drei Werktagen eingeplant. Will der Kunde ein Angebot, übernimmt Fabian Angebot und Vertrag; deine Provision ist über den Lead gesichert.</li>
         </ol>
+      </section>
+
+      <section className={cardClass}>
+        <H>Die drei Anruf-Welten (wie im Training)</H>
+        <p className="mb-4 text-sm text-pfSubtle">
+          Jede Welt hat eine passende Welt auf <a href={TRAINING_URL} target="_blank" rel="noopener noreferrer" className="text-pfAccent hover:underline">training.pagefoundry.de</a> (eigener Login). Übe die Welt, bevor du sie anrufst.
+        </p>
+        <div className="space-y-6">
+          {(Object.keys(WORLDS) as Array<keyof typeof WORLDS>).map((k) => {
+            const g = WORLDS[k];
+            return (
+              <div key={k}>
+                <div className="label-mono mb-2">{g.product} · Training Welt {g.trainingN} „{g.title}“</div>
+                <dl className="space-y-1 text-sm">
+                  {g.sheet.map(([a, b]) => (
+                    <div key={a} className="grid gap-1 sm:grid-cols-[14rem_1fr]">
+                      <dt className="text-pfText">{a}</dt>
+                      <dd className="text-pfSubtle">{b}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-2 text-sm text-pfText">{g.close}</p>
+              </div>
+            );
+          })}
+        </div>
       </section>
 
       <section className={cardClass}>
@@ -42,13 +69,16 @@ export default function Handbook({ repName, packages, taxNote }: { repName: stri
             <div className="label-mono mb-2">1 · Einstieg (unter 15 Sekunden)</div>
             <Line who="Du">Guten Tag, hier ist {repName} von PageFoundry aus Hückeswagen. Spreche ich mit dem Inhaber oder der Inhaberin?</Line>
             <Line who="Tipp">Nicht Inhaber? „Wer kümmert sich bei Ihnen um die Website? Wann erreiche ich die Person am besten?“ → Ergebnis „Rückruf“ mit Namen.</Line>
+            <Line who="Du">Wenn Sie keine Anrufe oder Mails von uns möchten, sagen Sie es einfach, dann trage ich das sofort ein.</Line>
+            <Line who="Tipp">Dieser Satz gehört in jeden Erstkontakt (Hinweis auf das Widerspruchsrecht). Woher die Nummer stammt: aus öffentlichen Quellen (Unternehmensverzeichnisse, die Website bzw. das Impressum des Betriebs).</Line>
           </div>
           <div>
-            <div className="label-mono mb-2">2 · Anlass nennen (je nach Kategorie)</div>
-            <Line who="Du"><b>Website kaputt:</b> Ich rufe an, weil uns aufgefallen ist, dass Ihre Website gerade nicht erreichbar ist. Wussten Sie das schon, oder haben Sie inzwischen eine neue Seite?</Line>
-            <Line who="Du"><b>Website schwach:</b> Wir bauen Websites für Betriebe in NRW. Bei Ihrer Seite sind mir ein, zwei konkrete Punkte aufgefallen, zum Beispiel [Anrufgrund]. Darf ich kurz sagen, was ich meine?</Line>
-            <Line who="Du"><b>Keine Website:</b> Ich habe online keine Website von Ihnen gefunden. Ist das bewusst so, oder gibt es eine, die ich übersehen habe?</Line>
-            <Line who="Tipp">Nur sagen, was im Anrufgrund steht. Nie übertreiben („Sie verlieren Kunden“), nie Rechtsverstöße unterstellen.</Line>
+            <div className="label-mono mb-2">2 · Anlass nennen (je nach Welt)</div>
+            <Line who="Du"><b>Website:</b> Ich habe online keine eigene Website von Ihnen gefunden. Ist das bewusst so, oder gibt es eine, die ich übersehen habe?</Line>
+            <Line who="Du"><b>Wache &amp; Rettung:</b> Mir ist bei Ihrer Website etwas aufgefallen, das Sie wissen sollten: [Befund wörtlich]. Wussten Sie das schon?</Line>
+            <Line who="Du"><b>Sichtbarkeit:</b> Mir ist bei Ihrer Website etwas Technisches aufgefallen, das beeinflusst, wie Google und KI-Suchen Sie finden: [Befund wörtlich].</Line>
+            <Line who="Tipp">Nur sagen, was im Anlass steht. Nie übertreiben („Sie verlieren Kunden“), nie Rechtsverstöße unterstellen. Bei Sichtbarkeit nie „Sie sind nicht bei Google“ – wir sehen nur die Anweisung auf der Seite, nicht den Google-Index.</Line>
+            <Line who="Tipp">KI-Telefon und Software sind kein Anrufgrund. Fallen im Gespräch verpasste Anrufe oder Zettelwirtschaft, darfst du sie ansprechen (Kennzeichen „+ KI-Telefon“ / „+ Software“ am Eintrag).</Line>
           </div>
           <div>
             <div className="label-mono mb-2">3 · Zwei Bedarfsfragen</div>

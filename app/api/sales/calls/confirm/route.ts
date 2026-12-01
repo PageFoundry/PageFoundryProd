@@ -9,6 +9,10 @@ const schema = z.object({
   entryId: z.string().min(1).max(40).optional(),
   taskId: z.string().min(1).max(40).optional(),
   confirmed: z.literal(true),
+  // Welt Website: wo der Verkaeufer nach einer eigenen Website gesucht hat
+  searchedWhere: z.enum(["google", "maps", "beides"]).optional(),
+  // Welt Wache/Sichtbarkeit: ID des Befunds, den der Verkaeufer gelesen hat
+  findingAck: z.string().min(1).max(40).optional(),
 });
 
 // POST: Checkbox "Anrufgrund passt, Gegenueber ist ein Unternehmen" -> Anrufversuch.

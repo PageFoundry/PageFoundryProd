@@ -17,7 +17,7 @@ export async function salesActor(): Promise<JwtPayload | null> {
 export const forbidden = () => NextResponse.json({ message: "Forbidden" }, { status: 403 });
 
 export function errorResponse(err: unknown, tag: string) {
-  if (err instanceof CallError) return NextResponse.json({ message: err.message, code: err.code }, { status: err.status });
+  if (err instanceof CallError) return NextResponse.json({ message: err.message, code: err.code, details: err.details ?? null }, { status: err.status });
   if (err instanceof DemoError) return NextResponse.json({ message: err.message }, { status: err.status });
   console.error(`[${tag}]`, err);
   return NextResponse.json({ message: "Serverfehler" }, { status: 500 });

@@ -20,7 +20,7 @@ export async function sendJson(url: string, method: string, body?: unknown) {
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(data?.message || "Fehler"), { status: res.status, code: data?.code });
+  if (!res.ok) throw Object.assign(new Error(data?.message || "Fehler"), { status: res.status, code: data?.code, details: data?.details ?? null });
   return data;
 }
 

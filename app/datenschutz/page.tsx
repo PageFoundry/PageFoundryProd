@@ -102,20 +102,52 @@ export default async function DatenschutzPage() {
             Bearbeitung nicht mehr erforderlich sind.
           </p>
 
-          <h2 className="text-xl font-semibold mt-10 mb-3">9. Hosting</h2>
+          <h2 className="text-xl font-semibold mt-10 mb-3">9. Ansprache von Unternehmen (Telefon)</h2>
+          <p>
+            Wir sprechen Unternehmen in Nordrhein-Westfalen telefonisch an, wenn wir einen konkreten
+            Anlass sehen, etwa eine fehlende, nicht erreichbare oder technisch fehlerhafte Website.
+            Dafür verarbeiten wir geschäftliche Angaben aus öffentlich zugänglichen Quellen:
+            Firmenname, Branche, Ort und Postleitzahl, geschäftliche Telefonnummer(n), Website und
+            geschäftliche E-Mail-Adresse. Quellen sind öffentlich zugängliche Unternehmensverzeichnisse,
+            insbesondere der offene Datensatz der Overture Maps Foundation (Lizenzen CDLA-Permissive-2.0
+            bzw. Apache-2.0), sowie die Website bzw. das Impressum des Unternehmens selbst (bei älteren
+            Datensätzen wurden fehlende Telefonnummern oder E-Mail-Adressen von dort ergänzt), dazu eine
+            automatische Prüfung der
+            öffentlich erreichbaren Startseite (Erreichbarkeit, Sicherheitszertifikat, Seitentitel,
+            Anweisungen an Suchmaschinen). Rechtsgrundlage ist unser berechtigtes Interesse an der
+            Ansprache möglicher Geschäftskunden (Art. 6 Abs. 1 lit. f DSGVO). Gesprächsnotizen und
+            Termine speichern wir, um die Anfrage zu bearbeiten.
+          </p>
+          <p className="mt-3">
+            Speicherdauer: Datensätze, die in der Quelle nicht mehr vorkommen, löschen wir nach 90 Tagen,
+            sofern daraus kein Kontakt entstanden ist und sie in keiner offenen Anrufliste stehen.
+            Freitext-Notizen und Anlass-Belege zu Gesprächen löschen wir mit unserem monatlichen
+            Löschlauf, sobald der Kontakt ohne Auftrag abgeschlossen ist oder seit 12 Monaten keine
+            Aktivität (Anruf, Gespräch, Bearbeitung) mehr hatte.
+            Wer keine Anrufe oder E-Mails mehr wünscht, wird dauerhaft auf unsere Sperrliste gesetzt;
+            dafür speichern wir nur die Merkmale, die nötig sind, um den Widerspruch einzuhalten
+            (Telefonnummer, Website-Domain, E-Mail-Adresse, interne Kennung).
+          </p>
+          <p className="mt-3">
+            Widerspruch: Sie können der Verarbeitung zu Werbezwecken jederzeit widersprechen
+            (Art. 21 Abs. 2 DSGVO), am Telefon oder per E-Mail an admin@pagefoundry.de. Der
+            Widerspruch gilt für Telefon und E-Mail.
+          </p>
+
+          <h2 className="text-xl font-semibold mt-10 mb-3">10. Hosting</h2>
           <p>
             Die Website wird auf Servern innerhalb der EU betrieben. Logdaten werden automatisch
             gelöscht, sofern keine längere Speicherung aus Sicherheitsgründen erforderlich ist.
           </p>
 
-          <h2 className="text-xl font-semibold mt-10 mb-3">10. Rechte der betroffenen Personen</h2>
+          <h2 className="text-xl font-semibold mt-10 mb-3">11. Rechte der betroffenen Personen</h2>
           <p>
             Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der
             Verarbeitung, Datenübertragbarkeit sowie Widerspruch. Anfragen richten Sie bitte an
             admin@pagefoundry.de.
           </p>
 
-          <h2 className="text-xl font-semibold mt-10 mb-3">11. Änderungen</h2>
+          <h2 className="text-xl font-semibold mt-10 mb-3">12. Änderungen</h2>
           <p>
             Wir behalten uns vor, diese Datenschutzerklärung bei Bedarf anzupassen.
           </p>
@@ -200,19 +232,47 @@ export default async function DatenschutzPage() {
             no longer required for processing.
           </p>
 
-          <h2 className="text-xl font-semibold mt-10 mb-3">9. Hosting</h2>
+          <h2 className="text-xl font-semibold mt-10 mb-3">9. Contacting businesses (phone)</h2>
+          <p>
+            We contact businesses in North Rhine-Westphalia by phone when we see a concrete reason,
+            such as a missing, unreachable or technically faulty website. For this we process
+            business information from publicly available sources: company name, industry, town and
+            postcode, business phone number(s), website and business email address. Sources are
+            publicly available business directories, in particular the open dataset of the Overture
+            Maps Foundation (licences CDLA-Permissive-2.0 or Apache-2.0), and the company's own website
+            or legal notice (for older records, missing phone numbers or email addresses were added from
+            there), plus an automated check of the publicly accessible home page
+            (availability, security certificate, page title, search engine directives). The legal
+            basis is our legitimate interest in approaching potential business customers
+            (Art. 6(1)(f) GDPR). We store call notes and appointments to handle the enquiry.
+          </p>
+          <p className="mt-3">
+            Retention: records that no longer appear in the source are deleted after 90 days unless
+            they led to a contact or are part of an open call list. Free-text call notes and the
+            recorded reason for a call are deleted in our monthly deletion run once the contact has been
+            closed without an order or has had no activity (call, conversation, editing) for 12 months. If you no longer wish to receive calls
+            or emails, we add you permanently to our suppression list, storing only the identifiers
+            needed to honour the objection (phone number, website domain, email address, internal ID).
+          </p>
+          <p className="mt-3">
+            Objection: you can object to processing for marketing purposes at any time
+            (Art. 21(2) GDPR), by phone or by email to admin@pagefoundry.de. The objection applies to
+            phone and email.
+          </p>
+
+          <h2 className="text-xl font-semibold mt-10 mb-3">10. Hosting</h2>
           <p>
             The website is hosted on servers located within the EU. Log data is deleted
             automatically unless longer retention is required for security reasons.
           </p>
 
-          <h2 className="text-xl font-semibold mt-10 mb-3">10. Data subject rights</h2>
+          <h2 className="text-xl font-semibold mt-10 mb-3">11. Data subject rights</h2>
           <p>
             You have the right to access, rectification, erasure, restriction of processing,
             data portability and objection. Please send requests to admin@pagefoundry.de.
           </p>
 
-          <h2 className="text-xl font-semibold mt-10 mb-3">11. Changes</h2>
+          <h2 className="text-xl font-semibold mt-10 mb-3">12. Changes</h2>
           <p>
             We may update this privacy policy from time to time as needed.
           </p>

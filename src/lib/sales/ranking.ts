@@ -116,13 +116,21 @@ const CHAIN_NAMES = new RegExp(
     "kieser", "mcfit", "clever fit", "fitx", "injoy", "john reed", "jumpers", "easy apotheke", "medicum", "hörgeräte kind", "kind hörgeräte", "amplifon", "geers", "kochlöffel", "lotto",
     "provinzial", "allianz", "ergo", "huk", "huk-coburg", "lvm", "debeka", "signal iduna", "axa", "generali", "r+v", "württembergische", "zurich", "barmenia",
     "continentale", "gothaer", "devk", "hdi", "deutsche vermögensberatung", "dvag", "mlp", "swiss life", "volksbank", "sparkasse", "tui", "first reisebüro", "der reisebüro", "dertour",
-    "a.t.u", "atu", "pit stop", "vergölst", "euromaster", "point s", "carglass", "mister minit", "klier", "essanelle", "cosmo", "hairkiller", "ryf",
+    "western union", "moneygram", "reisebank", "hermes paketshop", "dhl paketshop", "check24", "tui reisecenter", "a.t.u", "atu", "pit stop", "vergölst", "euromaster", "point s", "carglass", "mister minit", "klier", "essanelle", "cosmo", "hairkiller", "ryf",
   ].map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(\\s|$|-)",
   "i"
 );
 
 export function isChainName(name: string): boolean {
   return CHAIN_NAMES.test(name.trim());
+}
+
+/** Behoerde/Konzern/Kette/moegliche Privatperson -> nie in die Anrufliste (gilt fuer beide Quellen). */
+export function isExcludedName(name: string): "blacklist_name" | "chain" | "person_name" | null {
+  if (NAME_BLACKLIST.test(name)) return "blacklist_name";
+  if (isChainName(name)) return "chain";
+  if (looksLikePersonName(name)) return "person_name";
+  return null;
 }
 
 export type RejectReason = "not_nrw" | "phone_invalid" | "phone_shared" | "mismatch" | "blacklist_name" | "chain" | "blacklist_url" | "person_name" | "good_site";

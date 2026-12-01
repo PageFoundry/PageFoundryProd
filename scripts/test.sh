@@ -117,7 +117,7 @@ run_auth()         {
 run_retell()       { npx tsx --test tests/retell.unit.test.ts; }
 run_consultation() { npx tsx --test tests/consultation.unit.test.ts tests/attribution.unit.test.ts tests/consultationAttribution.integration.test.ts; }
 run_flows()        { node --test tests/customerFlows.integration.test.mjs; }
-run_sales()        { npx tsx --test tests/sales.unit.test.ts tests/salesCalls.unit.test.ts tests/salesCallsGen.integration.test.ts && node --test tests/sales.integration.test.mjs tests/salesCalls.integration.test.mjs; }
+run_sales()        { npx tsx --test tests/sales.unit.test.ts tests/salesCalls.unit.test.ts tests/salesWorlds.unit.test.ts tests/salesCallsGen.integration.test.ts tests/salesWorlds.integration.test.ts && node --test tests/sales.integration.test.mjs tests/salesCalls.integration.test.mjs; }
 
 case "$SUITE" in
   auth)         run_auth ;;
