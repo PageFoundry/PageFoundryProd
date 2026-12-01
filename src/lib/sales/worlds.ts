@@ -135,6 +135,8 @@ const BRANCH_RULES: Array<[Branch, RegExp]> = [
   // Pflege vor Gesundheit
   ["pflege", p("home_health", "nursing", "senior", "elder", "assisted_living", "caregiver", "hospice", "outpatient_care", "retirement_home")],
   ["bestattung", p("funeral", "cemetery", "crematorium", "monument")],
+  // Geschaefte, die sonst ueber ein Teilwort falsch landen ("photograph" -> Agentur, "warehouse" -> Logistik)
+  ["handel", t("camera_and_photography_store", "warehouse_club_store")],
   // Kfz (Vertragshaendler "auto_dealer" filtert schon der Import)
   ["auto", p("automotive", "auto_", "car_", "tire", "motorcycle", "driving_school", "towing", "vehicle", "truck_dealer", "forklift", "trailer_rental", "recreational_vehicle", "truck_repair", "emissions_inspection", "mobile_dent", "trailer_dealer", "boat_dealer", "scooter_dealer", "brake")],
   ["hotel", p("hotel", "motel", "guest_house", "bed_and_breakfast", "hostel", "lodging", "holiday_park", "campground", "resort", "cottage", "vacation_rental")],

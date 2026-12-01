@@ -82,6 +82,10 @@ test("Branchen, Zusatzverkauf, Uebungsfigur, Termine", () => {
   assert.equal(branchOfCategory("brake_service_and_repair"), "auto");
   assert.equal(branchOfCategory("engineering_service"), "beratung");
   assert.equal(branchOfCategory("retirement_home"), "pflege");
+  assert.equal(branchOfCategory("camera_and_photography_store"), "handel");
+  assert.equal(branchOfCategory("warehouse_club_store"), "handel");
+  assert.equal(branchOfCategory("photography_service"), "agentur", "Fotografen bleiben Agentur");
+  assert.equal(branchOfCategory("warehouse"), "logistik", "Lager bleibt Logistik");
   assert.deepEqual(crossSellFor("WEBSITE", "handwerk"), ["telefon"]);
   assert.deepEqual(crossSellFor("WACHE", "pflege", { seoFinding: true }), ["software", "sichtbar"]);
   assert.equal(trainingFigure("SICHTBAR", "gesundheit")?.id, "zahnarzt");
