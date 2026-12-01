@@ -22,7 +22,7 @@ const data: ServiceLandingData = {
     heading: "Drei Dinge bestimmen den Preis.",
     points: [
       "Umfang. Eine einzelne Seite mit sechs Abschnitten ist schneller geplant und gebaut als fünf oder zehn Unterseiten. Jede weitere Seite braucht Inhalt, Gestaltung und Prüfung.",
-      "Funktionen. Ein Kontaktformular ist Standard. Terminbuchung, Anfrage-Workflow oder ein kleiner Shop brauchen zusätzliche Einrichtung und Tests, dazu meist eine Lizenz für den Fremddienst.",
+      "Funktionen. Ein Kontaktformular ist Standard. Terminbuchung, Anfrage-Workflow oder ein kleiner Shop brauchen zusätzliche Einrichtung und Tests. Die Terminbuchung ist standardmäßig eine eigene Lösung ohne Drittanbieter und ohne zusätzliche Lizenz; auf Wunsch binde ich stattdessen einen Fremddienst an.",
       "Betrieb. Domain, Hosting, SSL-Zertifikat, Backups und Überwachung fallen laufend an, egal wer die Website gebaut hat. Offen ist nur, wer sich darum kümmert.",
     ],
   },
@@ -55,7 +55,7 @@ const data: ServiceLandingData = {
       "Basis-SEO; ab Gefunden lokale SEO-Grundlage und Google-Unternehmensprofil",
       "Eine Korrekturrunde und Abnahme mit Prüfliste",
     ],
-    note: "Nicht enthalten sind Lizenzen für Fremddienste wie ein Buchungstool, Zahlungsgebühren eines Shops und Arbeiten außerhalb des vereinbarten Umfangs. Texte, Bilder, Seitenumfang und spätere Betreuung werden im Angebot festgelegt.",
+    note: "Nicht enthalten sind Lizenzen für Fremddienste, falls Sie statt der eigenen Terminbuchung ein externes Buchungstool wünschen, Zahlungsgebühren eines Shops und Arbeiten außerhalb des vereinbarten Umfangs. Texte, Bilder, Seitenumfang und spätere Betreuung werden im Angebot festgelegt.",
   },
   table: costTable,
   faq: {
@@ -68,7 +68,7 @@ const data: ServiceLandingData = {
       },
       {
         q: "Welche laufenden Kosten hat eine Website?",
-        a: "Laufend fallen Domain, Hosting, SSL-Zertifikat, Backups und Überwachung an. Bei mir ist das im Betrieb für 25 € im Monat gebündelt; in der betreuten Variante steckt es im Monatsbeitrag. Dazu kommen gegebenenfalls Lizenzen für Fremddienste wie ein Buchungstool.",
+        a: "Laufend fallen Domain, Hosting, SSL-Zertifikat, Backups und Überwachung an. Bei mir ist das im Betrieb für 25 € im Monat gebündelt; in der betreuten Variante steckt es im Monatsbeitrag. Die eigene Terminbuchung verursacht keine Zusatzkosten; nur wenn Sie ein externes Buchungstool wünschen, kommt dessen Lizenz hinzu.",
       },
       {
         q: "Was kostet ein Webdesigner pro Stunde?",
