@@ -40,19 +40,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/ki-telefonassistenz`,
-      lastModified: UPDATED_2026_11_16,
+      lastModified: "2026-12-02",
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE}/individuelle-software`,
-      lastModified: UPDATED_2026_11_16,
+      lastModified: "2026-12-02",
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE}/website-wache`,
-      lastModified: "2026-11-19",
+      lastModified: "2026-12-02",
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -70,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/seo-hueckeswagen`,
-      lastModified: "2026-11-19",
+      lastModified: "2026-12-02",
       changeFrequency: "monthly",
       priority: 0.8,
     },

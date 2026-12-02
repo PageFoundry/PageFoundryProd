@@ -9,7 +9,7 @@ const DESCRIPTION =
 const URL = "https://pagefoundry.de/website-rettung";
 
 const TAX_NOTE =
-  "Alle Preise sind Endpreise. PageFoundry ist Kleinunternehmer nach § 19 UStG — es wird keine Umsatzsteuer ausgewiesen.";
+  "Alle Preise sind Endpreise. Als Kleinunternehmer nach § 19 UStG weise ich keine Umsatzsteuer aus.";
 
 export const metadata = createPageMetadata({
   path: "/website-rettung",

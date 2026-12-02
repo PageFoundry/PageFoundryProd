@@ -8,7 +8,7 @@ const DESCRIPTION =
 const URL = "https://pagefoundry.de/individuelle-software";
 
 const TAX_NOTE =
-  "Alle Angebote werden individuell kalkuliert. PageFoundry ist Kleinunternehmer nach § 19 UStG — es wird keine Umsatzsteuer ausgewiesen.";
+  "Alle Angebote werden individuell kalkuliert. Als Kleinunternehmer nach § 19 UStG weise ich keine Umsatzsteuer aus.";
 
 export const metadata = createPageMetadata({
   path: "/individuelle-software",
