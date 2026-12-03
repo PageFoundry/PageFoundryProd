@@ -16,7 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...["website-erstellen-lassen", "website-kosten", "website-mieten", "website-fuer-handwerker", "website-fuer-gastronomie"].map((slug) => ({
       url: `${BASE}/${slug}`,
-      lastModified: slug === "website-fuer-gastronomie" ? UPDATED_2026_11_17 : UPDATED_2026_11_16,
+      lastModified: slug === "website-fuer-gastronomie" ? UPDATED_2026_11_17 : slug === "website-erstellen-lassen" ? "2026-12-03" : UPDATED_2026_11_16,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

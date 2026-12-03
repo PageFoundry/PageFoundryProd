@@ -15,9 +15,9 @@ export const metadata = createPageMetadata({ path: PATH, title: META_TITLE, desc
 
 const data: ServiceLandingData = {
   eyebrow: "Websites zum Festpreis",
-  heroHeading: "Website erstellen lassen: fester Preis, ein Ansprechpartner.",
+  heroHeading: "Website erstellen lassen zum Festpreis, mit einem Ansprechpartner.",
   heroSubline:
-    "Sie möchten eine Website erstellen lassen und vorher wissen, was sie kostet und was Sie dafür bekommen? Ich baue Websites für Betriebe, Selbstständige und kleine Unternehmen in drei festen Stufen: eine Seite für 790 €, eine Firmenwebsite mit bis zu fünf Seiten für 1.390 € oder eine Website mit Buchungs-, Anfrage- oder Shopfunktion für 2.490 €. Planung, Umsetzung und Betrieb liegen bei einer Person: Fabian Franke aus Hückeswagen.",
+    "Sie möchten eine Website erstellen lassen und vorher wissen, was sie kostet und was Sie dafür bekommen? Ich baue Websites für Betriebe, Selbstständige und kleine Unternehmen zum Festpreis in drei Stufen: eine Seite für 790 €, eine Firmenwebsite mit bis zu fünf Seiten für 1.390 € oder eine Website mit Buchungs-, Anfrage- oder Shopfunktion für 2.490 €. Planung, Umsetzung und Betrieb liegen bei einer Person: Fabian Franke aus Hückeswagen.",
   problem: {
     label: "Ausgangslage",
     heading: "Woran Website-Projekte in kleinen Betrieben hängen bleiben.",
@@ -58,7 +58,7 @@ const data: ServiceLandingData = {
     ],
     note: "Ehrliche Grenzen: Jede Stufe hat einen festen Umfang. Ein Redaktionssystem zum Selbstpflegen und zusätzliche Korrekturrunden sind nicht pauschal enthalten. Texte, Bilder, Seitenumfang und spätere Betreuung werden im Angebot festgelegt. Lizenzen für Fremddienste und Zahlungsgebühren tragen Sie selbst. Ich verspreche weder bestimmte Google-Platzierungen noch feste Anfragezahlen.",
   },
-  pricing: regionalPricing,
+  pricing: { ...(regionalPricing as NonNullable<ServiceLandingData["pricing"]>), heading: "Drei Stufen zum Festpreis. Kauf oder Betreuung." },
   faq: {
     label: "FAQ",
     heading: "Website erstellen lassen: häufige Fragen.",
