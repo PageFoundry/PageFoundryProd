@@ -52,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/website-wache`,
-      lastModified: "2026-12-02",
+      lastModified: "2026-12-03",
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -64,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/webdesign-bergisches-land`,
-      lastModified: "2026-11-19",
+      lastModified: "2026-12-03",
       changeFrequency: "monthly",
       priority: 0.8,
     },

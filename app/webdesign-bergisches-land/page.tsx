@@ -25,7 +25,7 @@ const data: ServiceLandingData = {
   eyebrow: "Webdesign · Bergisches Land",
   heroHeading: "Webdesign aus Hückeswagen für das Bergische Land.",
   heroSubline:
-    "Ich bin Fabian Franke aus Hückeswagen. Eine Seite für Ihr Angebot kostet 790 €. Wenn Ihre Kunden mehrere Leistungen vergleichen sollen, erhalten Sie für 1.390 € eine Firmenwebsite mit bis zu fünf Seiten und Kontaktformular.",
+    "Ich bin Fabian Franke aus Hückeswagen und erstelle Websites für Unternehmen im Bergischen Land. Eine Seite für Ihr Angebot kostet 790 €. Wenn Ihre Kunden mehrere Leistungen vergleichen sollen, erhalten Sie für 1.390 € eine Firmenwebsite mit bis zu fünf Seiten und Kontaktformular.",
   heroNote: (
     <Link href="/projekte/the-loft#mobiler-vergleich" className="group flex max-w-xl flex-col gap-4 border-y border-pfBorder py-4 text-pfText sm:flex-row sm:items-center">
       <Image src="/work/the-loft-cover-studio.webp" alt="Ansicht der Restaurant-Website von The Loft in Wuppertal" width={1920} height={1200} sizes="(min-width: 640px) 176px, (max-width: 420px) 88vw, 360px" className="h-auto w-full max-w-[360px] sm:w-44" />
@@ -38,7 +38,7 @@ const data: ServiceLandingData = {
   ),
   problem: {
     label: "Das Problem",
-    heading: "Eine Website muss Ihr Angebot verständlich machen.",
+    heading: "Eine Firmenwebsite im Bergischen Land muss Ihr Angebot verständlich machen.",
     points: [
       "Veraltete Inhalte oder lange Ladezeiten erschweren den ersten Kontakt.",
       "Besucher finden Leistungen, Preise oder die passende Kontaktmöglichkeit nicht schnell genug.",
@@ -47,7 +47,7 @@ const data: ServiceLandingData = {
   },
   steps: {
     label: "So laufen Projekte bei mir",
-    heading: "Klarer Ablauf, ohne Umwege.",
+    heading: "Website erstellen lassen: klarer Ablauf, ohne Umwege.",
     items: [
       {
         title: "Erstgespräch",
@@ -78,11 +78,25 @@ const data: ServiceLandingData = {
   pricing: regionalPricing,
   faq: {
     label: "FAQ",
-    heading: "Häufige Fragen.",
+    heading: "Häufige Fragen zum Webdesign im Bergischen Land.",
     items: [
       {
         q: "Wo genau sitzt PageFoundry?",
-        a: "PageFoundry sitzt in Hückeswagen. Ich betreue auch Unternehmen in Remscheid, Wermelskirchen, Wipperfürth und der Umgebung. Die Zusammenarbeit erfolgt per Telefon oder Videogespräch; Termine vor Ort vereinbare ich individuell.",
+        a: (
+          <>
+            PageFoundry sitzt in Hückeswagen. Ich betreue auch Unternehmen in Remscheid,{" "}
+            <Link href="/webdesign-wermelskirchen" className="text-pfAccent underline underline-offset-4">Wermelskirchen</Link>,{" "}
+            <Link href="/webdesign-wipperfuerth" className="text-pfAccent underline underline-offset-4">Wipperfürth</Link>,{" "}
+            <Link href="/webdesign-radevormwald" className="text-pfAccent underline underline-offset-4">Radevormwald</Link>,{" "}
+            <Link href="/webdesign-wuppertal" className="text-pfAccent underline underline-offset-4">Wuppertal</Link> und im übrigen Bergischen Land. Die
+            Zusammenarbeit erfolgt per Telefon oder Videogespräch; Termine vor Ort vereinbare ich individuell.
+          </>
+        ),
+        aText: "PageFoundry sitzt in Hückeswagen. Ich betreue auch Unternehmen in Remscheid, Wermelskirchen, Wipperfürth, Radevormwald, Wuppertal und im übrigen Bergischen Land. Die Zusammenarbeit erfolgt per Telefon oder Videogespräch; Termine vor Ort vereinbare ich individuell.",
+      },
+      {
+        q: "Sind Sie eine Webdesign-Agentur?",
+        a: "PageFoundry ist ein Ein-Personen-Betrieb. Konzept, Gestaltung, Umsetzung, Hosting, SEO und Wartung übernehme ich selbst. Vom Erstgespräch bis zum laufenden Betrieb bin ich Ihr Ansprechpartner.",
       },
       {
         q: "Können Sie eine bestehende Website übernehmen?",
@@ -151,6 +165,7 @@ export default function WebdesignBergischesLandPage() {
             { "@type": "City", name: "Wermelskirchen" },
             { "@type": "City", name: "Wipperfürth" },
             { "@type": "City", name: "Radevormwald" },
+            { "@type": "City", name: "Wuppertal" },
           ],
         }}
       />

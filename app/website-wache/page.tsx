@@ -4,6 +4,7 @@ import JsonLd, { getServiceSchema } from "@/components/JsonLd";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 const TITLE = "Website-Wache – Website-Überwachung & Wartung";
+const META_TITLE = "Website-Wartung & Überwachung, monatlich kündbar";
 const DESCRIPTION =
   "Website-Monitoring mit Monatsbericht für 49 € im Monat. Website-Wache Care für 99 € im Monat umfasst zusätzlich bis zu 60 Minuten für kleine technische Korrekturen.";
 const URL = "https://pagefoundry.de/website-wache";
@@ -13,7 +14,7 @@ const TAX_NOTE =
 
 export const metadata = createPageMetadata({
   path: "/website-wache",
-  title: TITLE,
+  title: META_TITLE,
   description: DESCRIPTION,
   locale: "de_DE",
 });
