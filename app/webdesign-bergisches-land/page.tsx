@@ -84,7 +84,8 @@ const data: ServiceLandingData = {
         q: "Wo genau sitzt PageFoundry?",
         a: (
           <>
-            PageFoundry sitzt in Hückeswagen. Ich betreue auch Unternehmen in Remscheid,{" "}
+            PageFoundry sitzt in Hückeswagen. Ich betreue auch Unternehmen in{" "}
+            <Link href="/webdesign-remscheid" className="text-pfAccent underline underline-offset-4">Remscheid</Link>,{" "}
             <Link href="/webdesign-wermelskirchen" className="text-pfAccent underline underline-offset-4">Wermelskirchen</Link>,{" "}
             <Link href="/webdesign-wipperfuerth" className="text-pfAccent underline underline-offset-4">Wipperfürth</Link>,{" "}
             <Link href="/webdesign-radevormwald" className="text-pfAccent underline underline-offset-4">Radevormwald</Link>,{" "}

@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...["wipperfuerth", "wermelskirchen", "remscheid", "radevormwald", "wuppertal"].map((city) => ({
       url: `${BASE}/webdesign-${city}`,
-      lastModified: ["remscheid", "wuppertal"].includes(city) ? UPDATED_2026_11_17 : UPDATED_2026_11_16,
+      lastModified: city === "remscheid" ? "2026-12-07" : city === "wuppertal" ? UPDATED_2026_11_17 : UPDATED_2026_11_16,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
@@ -64,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/webdesign-bergisches-land`,
-      lastModified: "2026-12-03",
+      lastModified: "2026-12-07",
       changeFrequency: "monthly",
       priority: 0.8,
     },

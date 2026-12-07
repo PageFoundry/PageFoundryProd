@@ -6,8 +6,8 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { regionalPricing, regionalReferences } from "@/lib/seo/regionalWebdesign";
 
 const TITLE = "Webdesign Remscheid";
-const META_TITLE = "Webdesign für Remscheid – Firmenwebsites ab 790 €";
-const DESCRIPTION = "Webdesign für Remscheid: technische Angebote, Handwerk und Service klar darstellen. Aus Hückeswagen, mit Vor-Ort-Termin nach Absprache. Landingpages ab 790 €.";
+const META_TITLE = "Webdesign Remscheid: Website erstellen lassen ab 790 €";
+const DESCRIPTION = "Webdesign in Remscheid: Website oder Homepage erstellen lassen, auf Wunsch mit Wartung. Für Handwerk und technische Betriebe, aus Hückeswagen. Ab 790 €.";
 const PATH = "/webdesign-remscheid";
 
 export const metadata = createPageMetadata({ path: PATH, title: META_TITLE, description: DESCRIPTION, locale: "de_DE" });
@@ -17,7 +17,7 @@ const data: ServiceLandingData = {
   references: regionalReferences,
   "eyebrow": "Webdesign · Remscheid",
   "heroHeading": "Webdesign für Handwerk und technische Betriebe in Remscheid",
-  "heroSubline": "Welche Arbeiten übernehmen Sie, welche Werkstoffe bearbeiten Sie und wer beantwortet eine Anfrage? Ich baue Firmenwebsites, auf denen Ihre Kunden das schnell herausfinden. Eine einseitige Website kostet ab 790 €. Ich arbeite in Hückeswagen und komme nach Absprache zu Ihnen nach Remscheid.",
+  "heroSubline": "Welche Arbeiten übernehmen Sie, welche Werkstoffe bearbeiten Sie und wer beantwortet eine Anfrage? Wenn Sie eine Website erstellen lassen, sollen Ihre Kunden genau das schnell finden. Eine einseitige Homepage kostet ab 790 €. Ich arbeite in Hückeswagen und komme nach Absprache zu Ihnen nach Remscheid.",
   heroNote: (
     <Link href="/projekte/the-loft" className="mt-8 !grid w-full max-w-2xl items-center gap-4 rounded-xl border border-pfBorder p-4 hover:border-pfAccent focus-visible:outline focus-visible:outline-2 focus-visible:outline-pfAccent sm:grid-cols-[13rem_minmax(0,1fr)]">
       <Image
@@ -45,7 +45,7 @@ const data: ServiceLandingData = {
   },
   "steps": {
     "label": "Zusammenarbeit",
-    "heading": "Erst die Anwendung verstehen, dann die Seite bauen.",
+    "heading": "Website erstellen lassen: erst die Anwendung verstehen, dann bauen.",
     "items": [
       {
         "title": "Zielgruppe klären",
@@ -63,7 +63,7 @@ const data: ServiceLandingData = {
   },
   "included": {
     "label": "Vereinbarter Umfang",
-    "heading": "Eine belastbare Grundlage für die erste Kontaktaufnahme.",
+    "heading": "Was zu Ihrer neuen Homepage gehört.",
     "items": [
       "Struktur für technische Leistungen und deren Einsatzbereiche",
       "Getrennte Ansprache unterschiedlicher Kundengruppen, soweit vereinbart",
@@ -81,15 +81,18 @@ const data: ServiceLandingData = {
         "a": "Ich plane und entwickle die Website in Hückeswagen. Inhalte und Zwischenstände besprechen wir per Telefon oder Video. Für ein persönliches Gespräch komme ich nach Absprache zu Ihnen nach Remscheid."
       },
       {
-        q: "Betreuen Sie auch Websites, die bereits online sind?",
+        "q": "Sind Sie eine Webdesign-Agentur?",
+        "a": "PageFoundry ist ein Ein-Personen-Betrieb. Statt eines Agenturteams betreue ich Ihr Projekt selbst: Planung, Gestaltung, Programmierung und auf Wunsch die Wartung nach dem Start."
+      },
+      {
+        q: "Übernehmen Sie auch Wartung und Pflege für bestehende Websites?",
         a: (
           <>
-            Auch bei Ihrem bisherigen Hoster kann ich Erreichbarkeit, SSL und Ladezeit überwachen. Die Pakete für{" "}
-            <Link href="/website-wache" className="text-pfAccent underline underline-offset-4">Website-Wartung und Monitoring</Link>{" "}
-            zeigen, welche Prüfungen und kleinen Korrekturen enthalten sind.
+            Ja, auch bei Ihrem bisherigen Hoster. Dort kann ich Erreichbarkeit, SSL und Ladezeit überwachen. Welche Prüfungen und kleinen Korrekturen zur laufenden Betreuung gehören, zeigen die Pakete für{" "}
+            <Link href="/website-wache" className="text-pfAccent underline underline-offset-4">Website-Wartung</Link>.
           </>
         ),
-        aText: "Auch bei Ihrem bisherigen Hoster kann ich Erreichbarkeit, SSL und Ladezeit überwachen. Die Pakete für Website-Wartung und Monitoring zeigen, welche Prüfungen und kleinen Korrekturen enthalten sind."
+        aText: "Ja, auch bei Ihrem bisherigen Hoster. Dort kann ich Erreichbarkeit, SSL und Ladezeit überwachen. Welche Prüfungen und kleinen Korrekturen zur laufenden Betreuung gehören, zeigen die Pakete für Website-Wartung."
       },
       {
         "q": "Entsteht auch eine Website für einen Industriebetrieb?",
@@ -97,7 +100,7 @@ const data: ServiceLandingData = {
       },
       {
         "q": "Welche Erfahrung ist öffentlich nachvollziehbar?",
-        "a": "Die beiden dokumentierten Projekte sind Carbon Care in der Fahrzeugaufbereitung und The Loft in der Gastronomie. Sie belegen Website- und Softwareumsetzung, aber keine spezialisierte Industriereferenz aus Remscheid. Ob Ihr fachlicher Umfang passt, kläre ich im Erstgespräch."
+        "a": "Die beiden dokumentierten Projekte sind Carbon Care in der Fahrzeugaufbereitung und The Loft in der Gastronomie. Sie belegen Website- und Softwareumsetzung, aber keine spezialisierte Industriereferenz. Ob Ihr fachlicher Umfang passt, kläre ich im Erstgespräch."
       }
     ]
   },
@@ -111,6 +114,22 @@ const data: ServiceLandingData = {
       {
         "label": "Webdesign im Bergischen Land",
         "href": "/webdesign-bergisches-land"
+      },
+      {
+        "label": "Webdesign Wermelskirchen",
+        "href": "/webdesign-wermelskirchen"
+      },
+      {
+        "label": "Webdesign Radevormwald",
+        "href": "/webdesign-radevormwald"
+      },
+      {
+        "label": "Webdesign Wuppertal",
+        "href": "/webdesign-wuppertal"
+      },
+      {
+        "label": "Website-Wartung",
+        "href": "/website-wache"
       },
       {
         "label": "Individuelle Software",
@@ -131,7 +150,7 @@ export default function RegionalWebdesignPage() {
         ...getServiceSchema({ name: TITLE, description: DESCRIPTION, url: `https://pagefoundry.de${PATH}` }),
         areaServed: { "@type": "City", name: "Remscheid" },
       }} />
-      <ServiceLanding data={data} />
+      <ServiceLanding data={data} seo={{ breadcrumb: [{ name: "Webdesign Bergisches Land", path: "/webdesign-bergisches-land" }, { name: TITLE, path: PATH }] }} />
     </>
   );
 }
