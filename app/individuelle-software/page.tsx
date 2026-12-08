@@ -64,7 +64,7 @@ const data: ServiceLandingData = {
   },
   pricing: {
     label: "Kalkulation",
-    heading: "Festpreisprojekte ab 2.500 €.",
+    heading: "Festpreis\u00ADprojekte ab 2.500 €.",
     tiers: [
       {
         name: "Individuelle Anwendung",

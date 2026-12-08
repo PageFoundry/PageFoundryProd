@@ -1,5 +1,5 @@
 import type { ServiceLandingData } from "@/components/landing/ServiceLanding";
-import { websiteStages, formatEuro, websiteTermsDe, taxNoteDe } from "@/lib/websitePricing";
+import { websiteStages, formatEuro, taxNoteDe } from "@/lib/websitePricing";
 
 export const regionalPricing: ServiceLandingData["pricing"] = {
   label: "Preise",
@@ -11,7 +11,7 @@ export const regionalPricing: ServiceLandingData["pricing"] = {
     highlight: stage.id === "gefunden",
     features: [stage.scope, `Betreut (nur Unternehmen): ${formatEuro(stage.setup)} Einrichtung + ${formatEuro(stage.monthly)}/Monat, 24 Monate`, `${stage.changes} pro Monat; ab Monat 25: ${formatEuro(stage.later)}/Monat (${stage.laterChanges})`],
   })),
-  footnote: `${taxNoteDe} Alle Stufen: mobil, Kontakt/WhatsApp/Anruf, Karte, Impressum/Datenschutz eingebunden und Basis-SEO. Google-Unternehmensprofil ab Gefunden. ${websiteTermsDe}`,
+  footnote: `${taxNoteDe} In allen Stufen: mobile Umsetzung, Kontakt per WhatsApp und Anruf, Karte, eingebundenes Impressum und Datenschutz, Basis-SEO; ab Gefunden zusätzlich das eingerichtete Google-Unternehmensprofil. Die Betreuung ist Unternehmen vorbehalten und läuft mindestens 24 Monate. Abgedeckt sind darin Hosting, Domain, SSL-Zertifikat, Backups und Überwachung, dazu ein Monatsbericht und das Änderungskontingent. Ihre Domain ist von Beginn an auf Sie registriert. Eigentümer der Website werden Sie mit dem Kauf, mit einer jederzeit möglichen Ablöse oder nach 24 Monaten, jeweils samt Übergabepaket. Ab Monat 25 gilt eine Kündigungsfrist von einem Monat. Kleine Text- oder Bildänderungen erledige ich innerhalb von 72 Stunden, nachdem vollständige und freigegebene Angaben vorliegen; eine Reaktionszeitgarantie gibt es nicht. Mehrarbeit stimme ich vorher mit Ihnen ab; sie kostet 19 € je angefangene 15 Minuten. Einzelheiten regelt das Angebot.`,
 };
 
 export const regionalReferences: ServiceLandingData["references"] = {

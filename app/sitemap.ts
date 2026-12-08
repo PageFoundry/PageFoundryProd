@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...["wipperfuerth", "wermelskirchen", "remscheid", "radevormwald", "wuppertal"].map((city) => ({
       url: `${BASE}/webdesign-${city}`,
-      lastModified: city === "remscheid" ? "2026-12-07" : "2026-12-08",
+      lastModified: "2026-12-08",
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         slug === "website-fuer-gastronomie"
           ? UPDATED_2026_11_17
           : slug === "website-erstellen-lassen"
-            ? "2026-12-03"
+            ? "2026-12-08"
             : slug === "website-kosten" || slug === "website-mieten"
               ? "2026-12-08"
               : UPDATED_2026_11_16,
@@ -59,7 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/website-wache`,
-      lastModified: "2026-12-03",
+      lastModified: "2026-12-08",
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -71,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/webdesign-bergisches-land`,
-      lastModified: "2026-12-07",
+      lastModified: "2026-12-08",
       changeFrequency: "monthly",
       priority: 0.8,
     },

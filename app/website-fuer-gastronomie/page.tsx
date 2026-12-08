@@ -15,7 +15,7 @@ export const metadata = createPageMetadata({ path: PATH, title: META_TITLE, desc
 
 const data: ServiceLandingData = {
   eyebrow: "Websites für Gastronomie",
-  heroHeading: "Website für Restaurants und Cafés: Speisekarte, Öffnungszeiten, Weg zu Ihnen.",
+  heroHeading: "Website für Restaurants und Cafés: Speisekarte, Öffnungs\u00ADzeiten, Weg zu Ihnen.",
   heroSubline:
     "Gäste entscheiden unterwegs. Sie suchen Speisekarte, Öffnungszeiten und Anfahrt, meist auf dem Smartphone und oft kurz vor dem Besuch. Ich baue Gastronomie-Websites, die diese drei Fragen ohne Umweg beantworten und die Atmosphäre Ihres Hauses zeigen. Für The Loft Brunch and Lunch in Wuppertal habe ich so einen Relaunch umgesetzt.",
   heroNote: <TheLoftExampleLink />,

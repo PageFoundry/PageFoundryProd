@@ -40,9 +40,9 @@ const data: ServiceLandingData = {
     label: "Das Problem",
     heading: "Eine Firmenwebsite im Bergischen Land muss Ihr Angebot verständlich machen.",
     points: [
-      "Veraltete Inhalte oder lange Ladezeiten erschweren den ersten Kontakt.",
-      "Besucher finden Leistungen, Preise oder die passende Kontaktmöglichkeit nicht schnell genug.",
-      "Für Änderungen und technische Fragen fehlt ein fester Ansprechpartner.",
+      "Öffnungszeiten, Leistungen oder Ansprechpartner auf der Website stimmen nicht mehr, weil im Alltag niemand dazu kommt, sie zu ändern.",
+      "Wer die Seite auf dem Handy öffnet, muss lange suchen, bis klar ist, was Sie anbieten und wie man Sie erreicht.",
+      "Bei Fragen zu Hosting, Domain oder SSL-Zertifikat gibt es niemanden, der sich zuständig fühlt.",
     ],
   },
   steps: {
@@ -51,21 +51,21 @@ const data: ServiceLandingData = {
     items: [
       {
         title: "Erstgespräch",
-        text: "Kostenloses 30-Minuten-Gespräch per Zoom oder Telefon: Ziel, Angebot und Zielgruppe klären — ohne Verkaufsdruck.",
+        text: "Ein kostenloses Gespräch von 30 Minuten, per Zoom oder Telefon. Ich kläre mit Ihnen, was die Website erreichen soll, was Sie anbieten und wen Sie ansprechen.",
       },
       {
         title: "Konzept & Festpreis",
         text: "Ich stimme Seitenumfang, Gestaltung, Inhalte und einen verbindlichen Angebotspreis mit Ihnen ab.",
       },
       {
-        title: "Build & Launch",
+        title: "Umsetzung & Start",
         text: "Ich setze die Seite um, prüfe die mobile Darstellung und den Kontaktweg und bereite den gemeinsamen Start vor.",
       },
     ],
   },
   included: {
     label: "Leistungsumfang",
-    heading: "Was drin ist — und was nicht.",
+    heading: "Was Sie bekommen und was extra kostet.",
     items: [
       "Individuelle Landingpage oder Website mit klarem Kontaktweg",
       "Saubere mobile Umsetzung und schnelle Ladezeiten",
@@ -73,7 +73,7 @@ const data: ServiceLandingData = {
       "Fester Ansprechpartner aus Hückeswagen",
       "Änderungswünsche im abgesprochenen Rahmen",
     ],
-    note: "Ehrliche Grenzen: Der Einstiegspreis umfasst eine fokussierte Seite, keine unbegrenzten Revisionen, kein Redaktionssystem und keine laufende redaktionelle Betreuung. Mehr Seiten und Standardfunktionen sind in Gefunden und Gebucht enthalten. Individuelle Software kalkuliere ich ab 2.500 € separat.",
+    note: "Für 790 € bekommen Sie eine Seite mit bis zu sechs Abschnitten und eine Korrekturrunde. Ein Redaktionssystem oder die laufende Pflege Ihrer Inhalte gehören nicht dazu. Mehrere Seiten, ein Kontaktformular oder eine Terminbuchung gibt es in den Stufen Gefunden und Gebucht; eigene Software, etwa für Rechnungen, kalkuliere ich ab 2.500 € separat.",
   },
   pricing: regionalPricing,
   faq: {
@@ -101,7 +101,7 @@ const data: ServiceLandingData = {
       },
       {
         q: "Können Sie eine bestehende Website übernehmen?",
-        a: "Ja. Wenn die Basis brauchbar ist, optimiere ich gezielt (bei einem Neubau gelten Sichtbar, Gefunden und Gebucht ab 790 €). Wenn nicht, baue ich neu — das kläre ich ehrlich im Erstgespräch.",
+        a: "Ja. Zuerst sehe ich mir an, was die bestehende Seite noch trägt. Reicht eine Überarbeitung, setze ich gezielt an den Schwachstellen an. Ist ein Neubau sinnvoller, gelten dieselben drei Stufen ab 790 €.",
       },
       {
         q: "Welche Referenzen haben Sie aus der Region?",
@@ -109,13 +109,13 @@ const data: ServiceLandingData = {
       },
       {
         q: "Wie lange dauert ein Projekt?",
-        a: "Eine fokussierte Landingpage typischerweise wenige Wochen nach Kickoff — abhängig von Ihren Materialien und Freigaben. Den konkreten Zeitplan lege ich vor dem Start fest.",
+        a: "Bis die Website online ist, vergehen meist rund 10–14 Tage. Wie schnell es geht, hängt davon ab, wann Texte, Bilder und Ihre Freigaben da sind. Den Zeitplan lege ich vor dem Start fest.",
       },
     ],
   },
   cta: {
     heading: "Sprechen Sie mit mir über Ihre Website.",
-    text: "Kostenlose Erstberatung: Ich schaue mir Ihre Situation an und sage Ihnen ehrlich, was etwas bringen würde — auch wenn die Antwort „Ihre Seite ist okay“ lautet.",
+    text: "Im kostenlosen Erstgespräch sehe ich mir Ihre jetzige Website an, falls es eine gibt. Reicht sie für das, was Sie vorhaben, sage ich Ihnen das, statt einen Neubau zu empfehlen.",
   },
   references: {
     heading: "Zwei umgesetzte Kundenprojekte.",

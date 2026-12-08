@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import ServiceCTA from "./ServiceCTA";
-import { whatsappHref } from "@/components/JsonLd";
+import JsonLd, { founderJsonLd, whatsappHref } from "@/components/JsonLd";
 
 export interface ProjectCaseStudyData {
   eyebrow: string;
@@ -28,6 +28,7 @@ export interface ProjectCaseStudyData {
 export default function ProjectCaseStudy({ data, cover, children }: { data: ProjectCaseStudyData; cover?: ReactNode; children?: ReactNode }) {
   return (
     <div data-public-page lang="de" className="relative z-10 text-pfText">
+      <JsonLd data={founderJsonLd} />
       <section className="relative overflow-hidden px-6 pb-16 pt-32 md:px-10 md:pt-36">
         <div className="mx-auto max-w-screen-xl">
           <span className="label-mono mb-8 block">{data.eyebrow}</span>

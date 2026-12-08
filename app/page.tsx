@@ -6,7 +6,7 @@ import WebsitePackages from "@/components/WebsitePackages";
 import { websiteStages } from "@/lib/websitePricing";
 import { additionalProductKeys } from "@/lib/products";
 import { getServerI18n } from "@/i18n/server";
-import JsonLd, { BUSINESS_ID, FOUNDER_ID, WEBSITE_ID, businessAddress, getFaqSchema, regionalAreaServed } from "@/components/JsonLd";
+import JsonLd, { BUSINESS_ID, WEBSITE_ID, businessAddress, founderSchema, getFaqSchema, regionalAreaServed } from "@/components/JsonLd";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
 import CaseStudyShowcase from "@/components/landing/CaseStudyShowcase";
 import FounderTrust from "@/components/landing/FounderTrust";
@@ -86,12 +86,7 @@ function getOrganizationSchema(lang: "de" | "en") {
     email: "admin@pagefoundry.de",
     image: "https://pagefoundry.de/PAGEfoundry.png",
     logo: "https://pagefoundry.de/PAGEfoundry.png",
-    founder: {
-      "@type": "Person",
-      "@id": FOUNDER_ID,
-      name: "Fabian Franke",
-      jobTitle: isDe ? "Webentwickler und Applied AI Engineer" : "Web developer and applied AI engineer",
-    },
+    founder: isDe ? founderSchema : { ...founderSchema, jobTitle: "Web developer and applied AI engineer" },
     areaServed: isDe ? regionalAreaServed : { "@type": "Country", name: "Germany" },
     ...(!isDe ? { availableLanguage: ["German", "English"] } : {}),
     priceRange: "€€",

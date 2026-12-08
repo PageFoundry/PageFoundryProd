@@ -16,7 +16,7 @@ export const metadata = createPageMetadata({
 
 const data: ProjectCaseStudyData = {
   eyebrow: "Projekt · Carbon Care",
-  heading: TITLE,
+  heading: "Individuelle Rechnungs\u00ADsoftware für Carbon Care",
   subline:
     "Für die Fahrzeugaufbereitung Carbon Care habe ich eine Website und eine eigene Rechnungsanwendung entwickelt. In der Rechnungsübersicht kann der Betrieb einen Vorgang einem Kunden und Fahrzeug zuordnen und direkt sehen, ob der Betrag noch offen ist.",
   domain: "rechnung.carbon-care.de",

@@ -29,7 +29,24 @@ export const businessRef = {
   url: BASE_URL,
   telephone: "+49 2192 8743999",
   address: businessAddress,
+  founder: { "@id": FOUNDER_ID },
 };
+
+export const LINKEDIN_URL = "https://www.linkedin.com/in/fabian-franke-b89204413";
+
+// The founder as one Person node. Service pages, project pages and the home page render it,
+// the business points to it by @id. sameAs lists only profiles that exist.
+export const founderSchema = {
+  "@type": "Person",
+  "@id": FOUNDER_ID,
+  name: "Fabian Franke",
+  jobTitle: "Webentwickler und Applied AI Engineer",
+  image: `${BASE_URL}/work/fabian-franke.png`,
+  worksFor: { "@id": BUSINESS_ID },
+  sameAs: [LINKEDIN_URL],
+};
+
+export const founderJsonLd = { "@context": "https://schema.org", ...founderSchema };
 
 type JsonLdProps = { data: Record<string, unknown> };
 

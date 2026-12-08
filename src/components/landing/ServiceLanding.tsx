@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import PricingTiers, { type PricingTier } from "./PricingTiers";
 import ServiceCTA from "./ServiceCTA";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
-import JsonLd, { getBreadcrumbSchema, getFaqSchema, whatsappHref, type BreadcrumbTrail } from "@/components/JsonLd";
+import JsonLd, { founderJsonLd, getBreadcrumbSchema, getFaqSchema, whatsappHref, type BreadcrumbTrail } from "@/components/JsonLd";
 
 export interface ServiceLandingTable {
   heading: string;
@@ -36,7 +36,8 @@ export interface ServiceLandingData {
   guide?: ServiceLandingGuide;
   problem: { label: string; heading: string; points: string[]; note?: string };
   steps: { label: string; heading: string; items: { title: string; text: string }[] };
-  included: { label: string; heading: string; items: string[]; note?: string };
+  /** Optional: a page may replace it with its own guide section (afterTable). */
+  included?: { label: string; heading: string; items: string[]; note?: string };
   table?: ServiceLandingTable;
   /** Guide section right after the table. */
   afterTable?: ServiceLandingGuide;
@@ -166,6 +167,7 @@ export default function ServiceLanding({
 
   return (
     <div data-public-page lang="de" className={clsx("relative z-10 text-pfText", centered && "text-center")}>
+      <JsonLd data={founderJsonLd} />
       {seo && <JsonLd data={getBreadcrumbSchema(seo.breadcrumb)} />}
       {seo && faqForSchema.length > 0 && <JsonLd data={getFaqSchema(faqForSchema)} />}
       {/* Hero */}
@@ -241,6 +243,7 @@ export default function ServiceLanding({
       </section>
 
       {/* Included */}
+      {data.included && (
       <section className="px-6 py-20 md:px-10">
         <div className="mx-auto max-w-screen-xl">
           <div className={clsx("mb-10", centered ? "mx-auto max-w-4xl text-balance" : "max-w-2xl")}>
@@ -263,6 +266,7 @@ export default function ServiceLanding({
           )}
         </div>
       </section>
+      )}
 
       {data.table && (
         <section className="bg-pfSurface px-6 py-24 md:px-10">

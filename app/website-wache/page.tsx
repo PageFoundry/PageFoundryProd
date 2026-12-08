@@ -26,28 +26,28 @@ const data: ServiceLandingData = {
     "Für 49 € im Monat überwache ich Erreichbarkeit, SSL und Ladezeit Ihrer Website. Bei Auffälligkeiten melde ich mich. Sie erhalten jeden Monat einen Bericht. Im Care-Paket für 99 € monatlich sind zusätzlich bis zu 60 Minuten für kleine technische Korrekturen enthalten.",
   problem: {
     label: "Das Problem",
-    heading: "Die meisten Website-Probleme fallen zuerst dem Kunden auf.",
+    heading: "Welche Probleme ohne Überwachung spät auffallen.",
     points: [
-      "Ein abgelaufenes SSL-Zertifikat macht die Seite mit einer dicken Warnung unbenutzbar — oft tagelang unbemerkt.",
-      "Ausfälle beim Hoster bekommen Sie meist erst mit, wenn jemand anruft.",
-      "Langsame Ladezeiten kosten Besucher und Google-Ranking, ganz ohne sichtbaren Fehler.",
+      "Läuft das SSL-Zertifikat ab, zeigen Browser statt Ihrer Seite eine Sicherheitswarnung. Ohne Überwachung bleibt das oft tagelang unbemerkt.",
+      "Fällt der Server beim Hoster aus, erfahren viele Betriebe davon erst, wenn ein Kunde anruft.",
+      "Eine langsame Seite zeigt keine Fehlermeldung. Besucher warten nur länger, und manche brechen ab.",
     ],
   },
   steps: {
     label: "So funktioniert's",
-    heading: "Überwachung, die mitdenkt.",
+    heading: "So läuft die Wartung bei mir ab.",
     items: [
       {
         title: "Einrichten",
-        text: "Ich nehme Ihre Website in die Überwachung auf — Erreichbarkeit, SSL und Antwortzeit, von außen, ganz ohne Eingriff in Ihre Seite.",
+        text: "Ich nehme Ihre Website in die Überwachung auf. Geprüft werden Erreichbarkeit, SSL-Zertifikat und Antwortzeit, und zwar von außen. An Ihrer Seite selbst ändere ich dafür nichts.",
       },
       {
         title: "Überwachen & melden",
-        text: "Rund um die Uhr prüfe ich Ihre Seite. Fällt etwas auf — Ausfall, ablaufendes Zertifikat, hohe Latenz — schlage ich früh Alarm.",
+        text: "Die Prüfung läuft rund um die Uhr automatisch. Bei einem Ausfall, einem bald ablaufenden Zertifikat oder ungewöhnlich langen Antwortzeiten melde ich mich bei Ihnen.",
       },
       {
         title: "Berichten & pflegen",
-        text: "Sie bekommen einen monatlichen Kurzbericht und je nach Paket Zeit für kleine Korrekturen und Updates.",
+        text: "Einmal im Monat bekommen Sie einen kurzen Bericht. Im Care-Paket sind außerdem bis zu 60 Minuten für kleine Korrekturen und Updates nach Absprache enthalten.",
       },
     ],
   },
@@ -62,7 +62,7 @@ const data: ServiceLandingData = {
       "Kleine inhaltliche und technische Korrekturen (je nach Paket)",
       "Fester Ansprechpartner statt Hotline",
     ],
-    note: "Ehrlich gesagt: Die Überwachung läuft von außen über HTTP, TLS und Antwortzeit. Das deckt die häufigsten Ausfälle früh ab — ist aber kein automatisches Reparieren jeder denkbaren Störung. Was ich behebe, halte ich im Bericht fest.",
+    note: "Die Überwachung prüft von außen über HTTP, TLS und die Antwortzeit. So fallen die häufigsten Ausfälle früh auf, repariert wird dadurch aber nichts automatisch. Was ich behebe, steht im Monatsbericht.",
   },
   table: {
     heading: "Ein Monatsbericht als Beispiel",
@@ -106,7 +106,7 @@ const data: ServiceLandingData = {
   },
   faq: {
     label: "FAQ",
-    heading: "Häufige Fragen.",
+    heading: "Fragen zur Website-Wartung.",
     items: [
       {
         q: "Wer übernimmt Updates und Backups für meinen Betrieb in Remscheid?",
@@ -127,10 +127,11 @@ const data: ServiceLandingData = {
             Die Website-Wache erkennt Auffälligkeiten und meldet Probleme früh. Sie repariert nicht automatisch jede Störung. Kleine Korrekturen sind je nach Paket enthalten; größere Arbeiten stimme ich vorab mit Ihnen ab. Wenn Ihre Website grundsätzlich überarbeitet werden muss, finden Sie unter <Link href="/website-rettung" className="text-pfAccent underline underline-offset-4">Website-Rettung</Link> das passende Angebot.
           </>
         ),
+        aText: "Die Website-Wache erkennt Auffälligkeiten und meldet Probleme früh. Sie repariert nicht automatisch jede Störung. Kleine Korrekturen sind je nach Paket enthalten; größere Arbeiten stimme ich vorab mit Ihnen ab. Wenn Ihre Website grundsätzlich überarbeitet werden muss, finden Sie unter Website-Rettung das passende Angebot.",
       },
       {
         q: "Was kostet es, wenn mal mehr zu tun ist?",
-        a: "Kleinere Arbeiten sind je nach Paket inklusive. Größere Aufgaben stimme ich vorher transparent ab — keine Überraschungen auf der Rechnung.",
+        a: "Im Care-Paket sind bis zu 60 Minuten im Monat für kleine Korrekturen enthalten. Für alles, was darüber hinausgeht, nenne ich Ihnen vorher Aufwand und Preis und fange erst nach Ihrer Zusage an.",
       },
       {
         q: "Bekomme ich mit, was passiert?",
@@ -144,7 +145,7 @@ const data: ServiceLandingData = {
   },
   cta: {
     heading: "Soll ich Ihre Seite in die Wache nehmen?",
-    text: "Ich schaue mir Ihre Website kurz an und sage Ihnen ehrlich, welches Paket sinnvoll ist — kostenlos und unverbindlich.",
+    text: "Schicken Sie mir die Adresse Ihrer Website. Ich sehe sie mir kostenlos an und sage Ihnen, ob die Wache reicht oder Care besser passt.",
   },
   related: {
     label: "Passende Seiten",

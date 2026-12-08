@@ -20,7 +20,7 @@ export const metadata = createPageMetadata({
 
 const data: ServiceLandingData = {
   eyebrow: "KI-Telefonassistenz",
-  heroHeading: "KI-Telefonassistent: Anrufe annehmen, Anliegen erfassen, Rückrufe vorbereiten.",
+  heroHeading: "KI-Telefon\u00ADassistent: Anrufe annehmen, Anliegen erfassen, Rückrufe vorbereiten.",
   heroSubline:
     "Meine KI-Telefonassistenz nimmt Anrufe entgegen, wenn Sie keine Zeit haben — erfasst das Anliegen, bucht auf Wunsch direkt einen Termin und gibt jeden Kontakt sauber an Sie weiter. Mit echter Festnetznummer.",
   heroNote: (
@@ -131,7 +131,7 @@ const data: ServiceLandingData = {
     ],
   },
   cta: {
-    heading: "Wie soll Ihre Telefonassistenz arbeiten?",
+    heading: "Wie soll Ihre Telefon\u00ADassistenz arbeiten?",
     text: "In einem kurzen, kostenlosen Gespräch kläre ich, wie Ihre Anrufe heute laufen und wie die Assistenz konkret aussehen würde.",
   },
   related: {

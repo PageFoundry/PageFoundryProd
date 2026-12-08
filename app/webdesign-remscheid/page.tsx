@@ -70,11 +70,11 @@ const data: ServiceLandingData = {
       "Freigegebene Arbeitsbeispiele statt unbelegter Qualitätsversprechen",
       "Mobile Umsetzung mit direktem Zugang zum richtigen Ansprechpartner"
     ],
-    "note": "Texte, Bilder, Seitenumfang und spätere Betreuung werden im Angebot festgelegt. Ich verspreche weder bestimmte Google-Platzierungen noch feste Anfragezahlen."
+    "note": "Welche Leistungsdaten, Bilder und Unterseiten auf die Website kommen und ob ich sie nach dem Start betreue, halte ich im Angebot fest."
   },
   "faq": {
     "label": "Fragen zur Zusammenarbeit",
-    "heading": "Webdesign in Remscheid: konkret besprochen.",
+    "heading": "Webdesign Remscheid: Fragen zu Ablauf und Umfang.",
     "items": [
       {
         "q": "Wie läuft die Zusammenarbeit in Remscheid ab?",
@@ -106,7 +106,7 @@ const data: ServiceLandingData = {
   },
   "cta": {
     "heading": "Welches technische Angebot soll Ihre Website erklären?",
-    "text": "In der kostenlosen Erstberatung kläre ich Ausgangslage, Ziele und den nächsten sinnvollen Schritt. Ein persönlicher Termin vor Ort wird individuell vereinbart."
+    "text": "Im kostenlosen Erstgespräch gehe ich Ihr Leistungsangebot mit Ihnen durch und halte fest, welche Seiten die Website braucht und welche Stufe dazu passt."
   },
   "related": {
     "label": "Weitere Leistungen aus Hückeswagen",

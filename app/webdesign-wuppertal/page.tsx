@@ -15,7 +15,7 @@ export const metadata = createPageMetadata({ path: PATH, title: META_TITLE, desc
 
 const data: ServiceLandingData = {
   eyebrow: "Webdesign · Wuppertal",
-  heroHeading: "Webdesign für Wuppertal: ein Ansprechpartner, feste Preise, ein Projekt vor Ort.",
+  heroHeading: "Webdesign für Wuppertal: ein Ansprech\u00ADpartner, feste Preise, ein Projekt vor Ort.",
   heroSubline:
     "In Wuppertal gibt es viele Agenturen. PageFoundry ist keine: Wer bei mir eine Website erstellen lässt, hat eine Person, die plant, baut und betreut, zu veröffentlichten Festpreisen. Ein Projekt in Wuppertal habe ich bereits umgesetzt: den Website-Relaunch für The Loft Brunch and Lunch. Ich arbeite in Hückeswagen, Termine in Wuppertal sind nach Absprache möglich.",
   heroNote: <TheLoftExampleLink />,

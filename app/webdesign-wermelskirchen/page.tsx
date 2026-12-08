@@ -15,7 +15,7 @@ const data: ServiceLandingData = {
   pricing: regionalPricing,
   references: regionalReferences,
   "eyebrow": "Webdesign · Wermelskirchen",
-  "heroHeading": "Webdesign für Wermelskirchen, das Ihre Leistungen verständlich erklärt.",
+  "heroHeading": "Webdesign für Wermels\u00ADkirchen, das Ihre Leistungen verständlich erklärt.",
   "heroSubline": "Ein Handwerksauftrag beginnt mit anderen Fragen als eine technische Dienstleistung. Deshalb starte ich bei Ihrem Betrieb: Welche Arbeiten übernehmen Sie, welche Informationen brauchen Interessenten und wie soll eine Anfrage ankommen? Von Hückeswagen aus setze ich Ihre Website um und bleibe auch nach dem Start Ihr Ansprechpartner.",
   "problem": {
     "label": "Ihre Ausgangslage",
@@ -28,7 +28,7 @@ const data: ServiceLandingData = {
   },
   "steps": {
     "label": "Zusammenarbeit",
-    "heading": "Vom Leistungsumfang zur passenden Anfrage.",
+    "heading": "Vom Leistungs\u00ADumfang zur passenden Anfrage.",
     "items": [
       {
         "title": "Leistungen abgrenzen",
@@ -57,7 +57,7 @@ const data: ServiceLandingData = {
   },
   "faq": {
     "label": "Fragen zur Zusammenarbeit",
-    "heading": "Häufige Fragen zu Website und SEO in Wermelskirchen.",
+    "heading": "Häufige Fragen zu Website und SEO in Wermels\u00ADkirchen.",
     "items": [
       {
         "q": "Kommen Sie zur Besprechung in meinen Betrieb?",

@@ -15,7 +15,7 @@ export const metadata = createPageMetadata({ path: PATH, title: META_TITLE, desc
 
 const data: ServiceLandingData = {
   eyebrow: "Websites zum Festpreis",
-  heroHeading: "Website erstellen lassen zum Festpreis, mit einem Ansprechpartner.",
+  heroHeading: "Website erstellen lassen zum Festpreis, mit einem Ansprech\u00ADpartner.",
   heroSubline:
     "Sie möchten eine Website erstellen lassen und vorher wissen, was sie kostet und was Sie dafür bekommen? Ich baue Websites für Betriebe, Selbstständige und kleine Unternehmen zum Festpreis in drei Stufen: eine Seite für 790 €, eine Firmenwebsite mit bis zu fünf Seiten für 1.390 € oder eine Website mit Buchungs-, Anfrage- oder Shopfunktion für 2.490 €. Planung, Umsetzung und Betrieb liegen bei einer Person: Fabian Franke aus Hückeswagen.",
   problem: {
@@ -45,18 +45,41 @@ const data: ServiceLandingData = {
       },
     ],
   },
-  included: {
-    label: "Umfang",
-    heading: "Was in jeder Stufe steckt und was nicht.",
-    items: [
-      "Mobile Umsetzung, die auf dem Smartphone ohne Zoomen bedienbar ist",
-      "Kontakt, WhatsApp, Anruf und Karte",
-      "Impressum und Datenschutz eingebunden",
-      "Basis-SEO: Seitentitel, Beschreibungen und eine saubere Seitenstruktur",
-      "Ab Gefunden: lokale SEO-Grundlage und eingerichtetes Google-Unternehmensprofil",
-      "Ein Ansprechpartner von der Planung bis zum Betrieb",
+  afterTable: {
+    heading: "Was der Festpreis abdeckt und wann er sich ändert.",
+    paragraphs: [
+      "Festpreis heißt bei mir: Bevor ich anfange, steht im schriftlichen Angebot, was gebaut wird, was es kostet und wann die Website online gehen soll. Abgerechnet wird nach der Stufe, nicht nach Stunden. Brauche ich für die Umsetzung länger als geplant, bleibt der Preis derselbe.",
+      <>
+        Der Kaufpreis bezahlt den Bau. Hosting und Domain kommen nach dem Start dazu: Entweder übernehme ich den Betrieb für 25 € im Monat, oder die Website läuft bei einem Hoster Ihrer Wahl. Nach der Bezahlung gehört sie Ihnen, die Quelldateien bekommen Sie auf Wunsch. Was das über ein und zwei Jahre ergibt, rechne ich auf der Seite{" "}
+        <Link href="/website-kosten" className="text-pfAccent underline underline-offset-4">Website-Kosten</Link> vor.
+      </>,
     ],
-    note: "Ehrliche Grenzen: Jede Stufe hat einen festen Umfang. Ein Redaktionssystem zum Selbstpflegen und zusätzliche Korrekturrunden sind nicht pauschal enthalten. Texte, Bilder, Seitenumfang und spätere Betreuung werden im Angebot festgelegt. Lizenzen für Fremddienste und Zahlungsgebühren tragen Sie selbst. Ich verspreche weder bestimmte Google-Platzierungen noch feste Anfragezahlen.",
+    lists: [
+      {
+        title: "Im Festpreis enthalten",
+        items: [
+          "Seitenplan und Gestaltung im Umfang Ihrer Stufe",
+          "Mobile Umsetzung, auf dem Smartphone ohne Zoomen bedienbar",
+          "Kontakt per WhatsApp, Anruf und Karte, ab Gefunden auch ein Kontaktformular",
+          "Impressum und Datenschutz, in die Seite eingebunden",
+          "Basis-SEO mit Seitentiteln, Beschreibungen und sauberer Struktur; ab Gefunden lokale SEO und ein eingerichtetes Google-Unternehmensprofil",
+          "Vorschau-Link, eine Korrekturrunde und die Abnahme mit Prüfliste",
+        ],
+      },
+      {
+        title: "Kommt nur dazu, wenn Sie es wollen",
+        items: [
+          "Weitere Korrekturrunden oder Arbeiten außerhalb des Angebots, vorher abgestimmt, für 19 € je angefangene 15 Minuten",
+          "Ein Redaktionssystem, mit dem Sie Inhalte selbst pflegen; das ist nicht pauschal enthalten",
+          "Lizenzen für Fremddienste, etwa ein externes Buchungstool statt meiner eigenen Terminbuchung",
+          "Zahlungsgebühren, wenn Sie einen Shop betreiben",
+          "Mehrsprachigkeit, Produktvarianten im Shop oder Anbindungen an andere Software; ob und wie das geht, kläre ich vorab",
+        ],
+      },
+    ],
+    closing: [
+      "Soll während des Projekts mehr dazukommen, etwa eine sechste Seite oder eine Terminbuchung, nenne ich Ihnen vorher den neuen Preis. Ohne Ihre Zustimmung ändert sich am Festpreis nichts. Wer Texte und Fotos liefert, lege ich im Angebot fest. Eine bestimmte Platzierung bei Google gehört nicht zum Festpreis, und ich kann sie niemandem zusagen.",
+    ],
   },
   pricing: { ...(regionalPricing as NonNullable<ServiceLandingData["pricing"]>), heading: "Drei Stufen zum Festpreis. Kauf oder Betreuung." },
   faq: {
@@ -117,7 +140,7 @@ const data: ServiceLandingData = {
   },
   cta: {
     heading: "Was soll Ihre Website für Sie erledigen?",
-    text: "In der kostenlosen Erstberatung kläre ich mit Ihnen Ziel, Umfang und die passende Stufe. Danach erhalten Sie ein schriftliches Angebot mit festem Preis.",
+    text: "Schildern Sie mir kurz Ihren Betrieb und was die Website leisten soll. Nach dem kostenlosen Erstgespräch bekommen Sie ein schriftliches Angebot mit festem Preis.",
   },
   auditHint: true,
 };
