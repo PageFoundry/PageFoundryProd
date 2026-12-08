@@ -6,9 +6,9 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { regionalPricing, regionalReferences } from "@/lib/seo/regionalWebdesign";
 
 const TITLE = "Webdesign Wuppertal";
-const META_TITLE = "Webdesign Wuppertal: Websites ab 790 € Festpreis";
+const META_TITLE = "Webdesigner für Wuppertal: Website erstellen lassen ab 790 €";
 const DESCRIPTION =
-  "Webdesign für Wuppertal aus Hückeswagen: Websites zum Festpreis ab 790 €, Vorschau vor der Abnahme. Projekt vor Ort: The Loft. Termin nach Absprache.";
+  "Website erstellen lassen in Wuppertal: Festpreis ab 790 €, Vorschau vor der Abnahme, eine Person von der Planung bis zum Betrieb. Projekt vor Ort: The Loft.";
 const PATH = "/webdesign-wuppertal";
 
 export const metadata = createPageMetadata({ path: PATH, title: META_TITLE, description: DESCRIPTION, locale: "de_DE" });
@@ -17,7 +17,7 @@ const data: ServiceLandingData = {
   eyebrow: "Webdesign · Wuppertal",
   heroHeading: "Webdesign für Wuppertal: ein Ansprechpartner, feste Preise, ein Projekt vor Ort.",
   heroSubline:
-    "In Wuppertal gibt es viele Agenturen. PageFoundry ist keine: Eine Person plant, baut und betreut Ihre Website, zu veröffentlichten Festpreisen. Für The Loft Brunch and Lunch in Wuppertal habe ich den Website-Relaunch umgesetzt. Mein Sitz ist Hückeswagen, ein Büro in Wuppertal gibt es nicht.",
+    "In Wuppertal gibt es viele Agenturen. PageFoundry ist keine: Wer bei mir eine Website erstellen lässt, hat eine Person, die plant, baut und betreut, zu veröffentlichten Festpreisen. Ein Projekt in Wuppertal habe ich bereits umgesetzt: den Website-Relaunch für The Loft Brunch and Lunch. Ich arbeite in Hückeswagen, Termine in Wuppertal sind nach Absprache möglich.",
   heroNote: <TheLoftExampleLink />,
   problem: {
     label: "Ausgangslage",
@@ -30,7 +30,7 @@ const data: ServiceLandingData = {
   },
   steps: {
     label: "Zusammenarbeit",
-    heading: "Zusammenarbeit ohne Büro vor Ort.",
+    heading: "Drei Schritte bis zur fertigen Website.",
     items: [
       {
         title: "Erstgespräch",
@@ -38,7 +38,7 @@ const data: ServiceLandingData = {
       },
       {
         title: "Vorschau",
-        text: "Sie erhalten einen Seitenplan und einen Vorschau-Link mit Ihren Inhalten. Eine Korrekturrunde ist enthalten.",
+        text: "Bevor etwas online geht, sehen Sie Seitenplan und Vorschau mit Ihren echten Inhalten. Eine Runde Korrekturen gehört dazu.",
       },
       {
         title: "Start und Betrieb",
@@ -52,19 +52,19 @@ const data: ServiceLandingData = {
     items: [
       "Website in einer von drei Stufen mit festem Umfang",
       "Mobile Umsetzung mit direktem Anruf-, WhatsApp- und Kontaktweg",
-      "Ab Gefunden: lokale SEO-Grundlage und eingerichtetes Google-Unternehmensprofil",
+      "Ab der Stufe Gefunden mit lokaler SEO-Grundlage und Google-Unternehmensprofil",
       "Ein fester Ansprechpartner aus Hückeswagen",
     ],
-    note: "Texte, Bilder, Seitenumfang und spätere Betreuung werden im Angebot festgelegt. Ich verspreche weder bestimmte Google-Platzierungen noch feste Anfragezahlen. PageFoundry hat seinen Sitz in Hückeswagen und keine Niederlassung in Wuppertal.",
+    note: "Inhalte, Bildmaterial, Seitenzahl und die Betreuung danach stehen im Angebot. Rankings oder eine bestimmte Zahl an Anfragen garantiere ich nicht.",
   },
   pricing: regionalPricing,
   faq: {
     label: "Fragen zur Zusammenarbeit",
-    heading: "Webdesign in Wuppertal: konkret besprochen.",
+    heading: "Fragen zum Website-Projekt in Wuppertal.",
     items: [
       {
         q: "Kommen Sie für Termine nach Wuppertal?",
-        a: "Ja, nach Absprache. Zwischenstände stimme ich per Telefon, WhatsApp oder Video ab. Mein Firmensitz bleibt Hückeswagen.",
+        a: "Ja, nach Absprache. Zwischenstände stimme ich per Telefon, WhatsApp oder Video ab, damit niemand für jede Kleinigkeit fahren muss.",
       },
       {
         q: "Welches Projekt haben Sie in Wuppertal umgesetzt?",
@@ -107,7 +107,7 @@ const data: ServiceLandingData = {
   },
   cta: {
     heading: "Was soll Ihre Website in Wuppertal leisten?",
-    text: "In der kostenlosen Erstberatung kläre ich Ausgangslage, Ziele und den nächsten sinnvollen Schritt. Ein persönlicher Termin vor Ort wird individuell vereinbart.",
+    text: "Nach dem kostenlosen Erstgespräch wissen Sie, welche Stufe zu Ihrem Vorhaben passt und was sie kostet.",
   },
   auditHint: true,
 };

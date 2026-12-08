@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...["wipperfuerth", "wermelskirchen", "remscheid", "radevormwald", "wuppertal"].map((city) => ({
       url: `${BASE}/webdesign-${city}`,
-      lastModified: city === "remscheid" ? "2026-12-07" : city === "wuppertal" ? UPDATED_2026_11_17 : UPDATED_2026_11_16,
+      lastModified: city === "remscheid" ? "2026-12-07" : "2026-12-08",
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

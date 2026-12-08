@@ -1,11 +1,12 @@
+import Link from "next/link";
 import ServiceLanding, { type ServiceLandingData } from "@/components/landing/ServiceLanding";
 import JsonLd, { getServiceSchema } from "@/components/JsonLd";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { regionalPricing, regionalReferences } from "@/lib/seo/regionalWebdesign";
 
 const TITLE = "Webdesign Wipperfürth";
-const META_TITLE = "Webdesign Wipperfürth: Websites ab 790 € Festpreis";
-const DESCRIPTION = "Webdesign für Wipperfürth aus dem benachbarten Hückeswagen: Websites für Handwerk, Handel und Gastronomie. Persönlicher Termin nach Absprache, Website ab 790 €.";
+const META_TITLE = "Webdesign Wipperfürth für Handel und Handwerk, ab 790 €";
+const DESCRIPTION = "Webdesign für Wipperfürth aus dem Nachbarort Hückeswagen: Websites für Handwerk, Handel und Gastronomie, auf Wunsch mit Google-Unternehmensprofil. Ab 790 €.";
 const PATH = "/webdesign-wipperfuerth";
 
 export const metadata = createPageMetadata({ path: PATH, title: META_TITLE, description: DESCRIPTION, locale: "de_DE" });
@@ -52,15 +53,25 @@ const data: ServiceLandingData = {
       "Direkter Anruf- oder Anfrageweg für mobile Besucher",
       "Individuelle Gestaltung mit Ihren vorhandenen Bildern und Inhalten"
     ],
-    "note": "Texte, Bilder, Seitenumfang und spätere Betreuung werden im Angebot festgelegt. Ich verspreche weder bestimmte Google-Platzierungen noch feste Anfragezahlen."
+    "note": "Texte, Fotos, die Zahl der Seiten und eine spätere Betreuung legen wir im Angebot fest. Mehr Anrufe oder einen Platz auf der ersten Suchergebnisseite kann ich nicht versprechen."
   },
   "faq": {
     "label": "Fragen zur Zusammenarbeit",
-    "heading": "Webdesign in Wipperfürth: konkret besprochen.",
+    "heading": "Website für Ihren Betrieb in Wipperfürth: Fragen und Antworten.",
     "items": [
       {
-        "q": "Wie kommt PageFoundry nach Wipperfürth?",
-        "a": "Hückeswagen und Wipperfürth sind über die B 237 verbunden. Für die Besprechung in Ihrem Geschäft oder Betrieb vereinbare ich auf Wunsch einen persönlichen Termin. PageFoundry hat seinen Sitz in Hückeswagen, keine Niederlassung in Wipperfürth."
+        "q": "Besprechen Sie die Website auch bei mir im Geschäft?",
+        "a": "Ja, nach Absprache. Die B 237 führt von Hückeswagen nach Wipperfürth. Sortiment, Werkstatt oder Gastraum einmal zu sehen, hilft oft beim Planen der Seitenstruktur."
+      },
+      {
+        "q": "Was hilft einem Laden in Wipperfürth bei Google?",
+        "a": (
+          <>
+            Neben der Website vor allem ein gepflegtes Google-Unternehmensprofil mit Öffnungszeiten, Fotos und einem Link, über den Kunden Sie bewerten können. Das richte ich ab der Stufe Gefunden mit ein, für eine bestehende Website auch einzeln im Google-Profil-Paket für 149 €. Für welche Suchanfragen Ihre Seite schon erscheint, klärt eine SEO-Analyse, beschrieben unter{" "}
+            <Link href="/seo-hueckeswagen" className="text-pfAccent underline underline-offset-4">SEO aus Hückeswagen</Link>. Einen festen Platz in der Kartenansicht kann ich nicht zusagen.
+          </>
+        ),
+        "aText": "Neben der Website vor allem ein gepflegtes Google-Unternehmensprofil mit Öffnungszeiten, Fotos und einem Link, über den Kunden Sie bewerten können. Das richte ich ab der Stufe Gefunden mit ein, für eine bestehende Website auch einzeln im Google-Profil-Paket für 149 €. Für welche Suchanfragen Ihre Seite schon erscheint, klärt eine SEO-Analyse, beschrieben unter SEO aus Hückeswagen. Einen festen Platz in der Kartenansicht kann ich nicht zusagen."
       },
       {
         "q": "Muss ich für meinen Laden einen Onlineshop beauftragen?",
@@ -68,13 +79,13 @@ const data: ServiceLandingData = {
       },
       {
         "q": "Welches Projekt zeigt einen ähnlichen Kontaktweg?",
-        "a": "Die Landingpage für Carbon Care stellt Fahrzeugaufbereitung und den direkten Kontakt in den Mittelpunkt. The Loft zeigt, wie eine Gastronomie-Website Besuchsinformationen und Speisekarte zugänglich macht. Beide Projektseiten sind unten verlinkt; sie sind keine behaupteten Referenzen aus Wipperfürth."
+        "a": "Die Landingpage für Carbon Care stellt Fahrzeugaufbereitung und den direkten Kontakt in den Mittelpunkt. The Loft zeigt, wie eine Gastronomie-Website Besuchsinformationen und Speisekarte zugänglich macht. Beide Projektseiten sind unten verlinkt."
       }
     ]
   },
   "cta": {
     "heading": "Welche Fragen soll Ihre Website vor dem ersten Anruf beantworten?",
-    "text": "In der kostenlosen Erstberatung kläre ich Ausgangslage, Ziele und den nächsten sinnvollen Schritt. Ein persönlicher Termin vor Ort wird individuell vereinbart."
+    "text": "Im kostenlosen Erstgespräch gehen wir Ihr Angebot durch und schauen, welche Stufe dazu passt. Ein Treffen in Wipperfürth ist nach Absprache möglich."
   },
   auditHint: true,
   "related": {
@@ -83,6 +94,10 @@ const data: ServiceLandingData = {
       {
         "label": "Webdesign im Bergischen Land",
         "href": "/webdesign-bergisches-land"
+      },
+      {
+        "label": "Webdesign Remscheid",
+        "href": "/webdesign-remscheid"
       },
       {
         "label": "Webdesign Wermelskirchen",
@@ -95,6 +110,10 @@ const data: ServiceLandingData = {
       {
         "label": "Webdesign Wuppertal",
         "href": "/webdesign-wuppertal"
+      },
+      {
+        "label": "Website-Wartung",
+        "href": "/website-wache"
       },
       {
         "label": "Individuelle Software",

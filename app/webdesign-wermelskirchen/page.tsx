@@ -1,11 +1,12 @@
+import Link from "next/link";
 import ServiceLanding, { type ServiceLandingData } from "@/components/landing/ServiceLanding";
 import JsonLd, { getServiceSchema } from "@/components/JsonLd";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { regionalPricing, regionalReferences } from "@/lib/seo/regionalWebdesign";
 
 const TITLE = "Webdesign Wermelskirchen";
-const META_TITLE = "Webdesign Wermelskirchen: Websites ab 790 € Festpreis";
-const DESCRIPTION = "Webdesign für Wermelskirchen: Leistungen, Einsatzgebiet und Anfragen klar strukturieren. PageFoundry aus Hückeswagen, Vor-Ort-Termin nach Absprache. Ab 790 €.";
+const META_TITLE = "Webdesign Wermelskirchen: Website & SEO ab 790 €";
+const DESCRIPTION = "Webdesign für Wermelskirchen: Ihre Leistungen klar geordnet, lokale SEO und Google-Unternehmensprofil ab der Stufe Gefunden. Aus Hückeswagen, ab 790 €.";
 const PATH = "/webdesign-wermelskirchen";
 
 export const metadata = createPageMetadata({ path: PATH, title: META_TITLE, description: DESCRIPTION, locale: "de_DE" });
@@ -39,7 +40,7 @@ const data: ServiceLandingData = {
       },
       {
         "title": "Veröffentlichung begleiten",
-        "text": "Sie prüfen Inhalte und Gestaltung. Ich teste die Website auf dem Smartphone und klären, wer spätere Änderungen übernimmt."
+        "text": "Sie prüfen Inhalte und Gestaltung. Ich teste die Website auf dem Smartphone und kläre, wer spätere Änderungen übernimmt."
       }
     ]
   },
@@ -52,19 +53,29 @@ const data: ServiceLandingData = {
       "Abgestimmter Kontaktweg statt beliebiger Formularfelder",
       "Technische Umsetzung und Einweisung für die vereinbarte Website"
     ],
-    "note": "Texte, Bilder, Seitenumfang und spätere Betreuung werden im Angebot festgelegt. Ich verspreche weder bestimmte Google-Platzierungen noch feste Anfragezahlen."
+    "note": "Was genau dazugehört, also Texte, Bilder, Seitenzahl und die Betreuung nach dem Start, steht in Ihrem Angebot. Bestimmte Google-Positionen oder eine feste Zahl an Anfragen sage ich nicht zu."
   },
   "faq": {
     "label": "Fragen zur Zusammenarbeit",
-    "heading": "Webdesign in Wermelskirchen: konkret besprochen.",
+    "heading": "Häufige Fragen zu Website und SEO in Wermelskirchen.",
     "items": [
       {
-        "q": "Sind persönliche Besprechungen in Wermelskirchen möglich?",
-        "a": "Ja, nach Absprache komme ich in Ihren Betrieb. Hückeswagen ist über die Landesstraßen L 68 und L 101 in Richtung Wermelskirchen angebunden. Für Zwischenstände nutze ich Telefon oder Video. Mein Firmensitz bleibt Hückeswagen; ein Büro in Wermelskirchen gibt es nicht."
+        "q": "Kommen Sie zur Besprechung in meinen Betrieb?",
+        "a": "Ja, nach Absprache. Die Landesstraßen L 68 und L 101 führen von Hückeswagen in Richtung Wermelskirchen. Für Zwischenstände reichen meist Telefon oder ein Videogespräch."
       },
       {
         "q": "Können mehrere Fachbereiche auf die Website?",
-        "a": "Ja. Ob eine gegliederte Landingpage genügt oder eigene Unterseiten sinnvoll sind, hängt vom Umfang und den Zielgruppen ab. Mehrere Unterseiten sind nicht pauschal im Landingpage-Einstiegspreis enthalten und werden separat angeboten."
+        "a": "Ja. Ob eine gegliederte Onepage reicht oder jeder Bereich eine eigene Unterseite braucht, hängt von Umfang und Zielgruppen ab. Die Stufe Sichtbar für 790 € ist eine Onepage mit bis zu sechs Abschnitten. Bis zu fünf Seiten enthält Gefunden für 1.390 €, bis zu zehn Inhaltsseiten die Stufe Gebucht für 2.490 €."
+      },
+      {
+        "q": "Kümmern Sie sich auch um SEO für Betriebe in Wermelskirchen?",
+        "a": (
+          <>
+            Ja. Basis-SEO gehört zu jeder Stufe, ab Gefunden kommen die lokale SEO-Grundlage und ein eingerichtetes Google-Unternehmensprofil dazu. Gesucht wird meist nach einer Leistung und dem Ort, deshalb sollte jede wichtige Leistung eine eigene, klar benannte Stelle auf der Seite haben. Wie ich eine bestehende Website prüfe, beschreibe ich unter{" "}
+            <Link href="/seo-hueckeswagen" className="text-pfAccent underline underline-offset-4">SEO aus Hückeswagen</Link>.
+          </>
+        ),
+        "aText": "Ja. Basis-SEO gehört zu jeder Stufe, ab Gefunden kommen die lokale SEO-Grundlage und ein eingerichtetes Google-Unternehmensprofil dazu. Gesucht wird meist nach einer Leistung und dem Ort, deshalb sollte jede wichtige Leistung eine eigene, klar benannte Stelle auf der Seite haben. Wie ich eine bestehende Website prüfe, beschreibe ich unter SEO aus Hückeswagen."
       },
       {
         "q": "Kann die Website später um ein internes Werkzeug ergänzt werden?",
@@ -74,7 +85,7 @@ const data: ServiceLandingData = {
   },
   "cta": {
     "heading": "Welche Aufträge möchten Sie über Ihre Website erhalten?",
-    "text": "In der kostenlosen Erstberatung kläre ich Ausgangslage, Ziele und den nächsten sinnvollen Schritt. Ein persönlicher Termin vor Ort wird individuell vereinbart."
+    "text": "Im kostenlosen Erstgespräch gehen wir Ihre Leistungen durch und legen fest, welche zuerst auf die Website gehören. Ein Termin bei Ihnen im Betrieb ist nach Absprache möglich."
   },
   auditHint: true,
   "related": {
@@ -83,6 +94,10 @@ const data: ServiceLandingData = {
       {
         "label": "Webdesign im Bergischen Land",
         "href": "/webdesign-bergisches-land"
+      },
+      {
+        "label": "Webdesign Remscheid",
+        "href": "/webdesign-remscheid"
       },
       {
         "label": "Webdesign Wipperfürth",
@@ -95,6 +110,10 @@ const data: ServiceLandingData = {
       {
         "label": "Webdesign Wuppertal",
         "href": "/webdesign-wuppertal"
+      },
+      {
+        "label": "Website-Wartung",
+        "href": "/website-wache"
       },
       {
         "label": "Individuelle Software",
