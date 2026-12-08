@@ -22,7 +22,7 @@ const data: ServiceLandingData = {
   eyebrow: "KI-Telefonassistenz",
   heroHeading: "KI-Telefon\u00ADassistent: Anrufe annehmen, Anliegen erfassen, Rückrufe vorbereiten.",
   heroSubline:
-    "Meine KI-Telefonassistenz nimmt Anrufe entgegen, wenn Sie keine Zeit haben — erfasst das Anliegen, bucht auf Wunsch direkt einen Termin und gibt jeden Kontakt sauber an Sie weiter. Mit echter Festnetznummer.",
+    "Wenn Sie gerade nicht ans Telefon können, nimmt meine KI-Telefonassistenz den Anruf an. Sie fragt nach dem Anliegen, bucht auf Wunsch einen Termin und schickt Ihnen die Angaben für den Rückruf. Sie läuft über eine echte Festnetznummer oder über Ihre bestehende Nummer.",
   heroNote: (
     <>
       Live testen: Rufen Sie{" "}
@@ -34,26 +34,26 @@ const data: ServiceLandingData = {
     label: "Das Problem",
     heading: "Im Tagesgeschäft bleibt wenig Zeit für das Telefon.",
     points: [
-      "Im Tagesgeschäft, am Kunden oder nach Feierabend bleibt das Telefon liegen — Anrufer wählen dann einfach den Nächsten.",
-      "Ein klassischer Anrufbeantworter wird selten besprochen und noch seltener zurückgerufen.",
-      "Eine eigene Empfangskraft kostet vierstellig im Monat und ist trotzdem nicht immer erreichbar.",
+      "Beim Kunden, in der Küche oder nach Feierabend klingelt das Telefon ins Leere. Wer niemanden erreicht, ruft oft beim nächsten Betrieb an.",
+      "Viele legen beim Anrufbeantworter auf, ohne etwas zu sagen. Dann fehlen Name und Anliegen für den Rückruf.",
+      "Eine eigene Kraft nur für das Telefon ist für einen kleinen Betrieb teuer und auch nicht jeden Abend da.",
     ],
   },
   steps: {
     label: "So funktioniert's",
-    heading: "In drei Schritten erreichbar.",
+    heading: "So nimmt die Assistenz Ihre Anrufe an.",
     items: [
       {
         title: "Nummer & Weiterleitung",
-        text: "Sie bekommen eine eigene Festnetznummer oder leiten Ihre bestehende auf die Assistenz um — die Technik übernehme ich komplett.",
+        text: "Sie bekommen eine eigene Festnetznummer, oder Sie leiten Ihre bestehende Nummer auf die Assistenz um. Die technische Einrichtung übernehme ich.",
       },
       {
         title: "KI nimmt an & versteht",
-        text: "Die Assistenz begrüßt den Anrufer in Ihrem Namen, erfragt das Anliegen und bucht auf Wunsch direkt einen Termin in Ihren Kalender.",
+        text: "Die Assistenz meldet sich mit dem Namen Ihres Betriebs, sagt an, dass ein digitaler Assistent spricht, und fragt nach dem Anliegen. Auf Wunsch trägt sie einen Termin direkt in Ihren Kalender ein.",
       },
       {
         title: "Sie werden benachrichtigt",
-        text: "Name, Anliegen und Wunschtermin landen sofort bei Ihnen — übersichtlich festgehalten. Die Angaben werden für Ihren Rückruf festgehalten.",
+        text: "Nach jedem Anruf bekommen Sie eine Nachricht mit Name, Anliegen und Wunschtermin. So haben Sie alles für den Rückruf beisammen.",
       },
     ],
   },
@@ -64,7 +64,7 @@ const data: ServiceLandingData = {
       "Eigene Festnetznummer oder Weiterleitung Ihrer bestehenden Nummer",
       "Auf Ihren Betrieb abgestimmter Gesprächsleitfaden",
       "Terminbuchung mit Prüfung auf freie Zeiten",
-      "Lead-Erfassung, wenn kein Termin zustande kommt",
+      "Name und Anliegen werden auch ohne Termin aufgenommen",
       "Sofort-Benachrichtigung pro Anruf",
       "Anpassungen an Ansage und Ablauf nach dem Start",
     ],
@@ -72,7 +72,7 @@ const data: ServiceLandingData = {
   },
   pricing: {
     label: "Preise",
-    heading: "Ein Setup, planbare Monatskosten.",
+    heading: "Einmal einrichten, dann ein fester Monatspreis.",
     tiers: [
       {
         name: "Einrichtung",
@@ -114,11 +114,11 @@ const data: ServiceLandingData = {
       },
       {
         q: "Klingt das wie ein Roboter?",
-        a: "Die Assistenz spricht natürlich und in Ihrem Namen. Anrufern wird zu Beginn transparent gesagt, dass ein digitaler Assistent antwortet.",
+        a: "Sie spricht in normalen Sätzen und meldet sich in Ihrem Namen. Gleich zu Beginn hören Anrufer, dass ein digitaler Assistent am Apparat ist.",
       },
       {
         q: "Was passiert, wenn die KI nicht weiterweiß?",
-        a: "Dann erfasst sie sauber Name, Anliegen und Rückrufwunsch und gibt den Kontakt an Sie weiter — damit Sie den Rückruf vorbereiten können.",
+        a: "Dann nimmt sie Name, Anliegen und Rückrufwunsch auf und schickt Ihnen alles weiter. Den Rest klären Sie im Rückruf selbst.",
       },
       {
         q: "Kann ich meine vorhandene Nummer behalten?",
@@ -126,7 +126,7 @@ const data: ServiceLandingData = {
       },
       {
         q: "Für wen lohnt sich das?",
-        a: "Vor allem für Betriebe mit vielen Anrufen und wenig Zeit am Telefon — etwa Gastronomie, Friseure, Werkstätten und Handwerk.",
+        a: "Für Betriebe, bei denen viele Anrufe kommen, aber selten jemand frei ist, zum Beispiel Gastronomie, Friseure, Werkstätten und Handwerk.",
       },
     ],
   },

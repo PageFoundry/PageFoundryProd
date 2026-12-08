@@ -17,19 +17,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...["website-erstellen-lassen", "website-kosten", "website-mieten", "website-fuer-handwerker", "website-fuer-gastronomie"].map((slug) => ({
       url: `${BASE}/${slug}`,
       lastModified:
-        slug === "website-fuer-gastronomie"
-          ? UPDATED_2026_11_17
-          : slug === "website-erstellen-lassen"
-            ? "2026-12-08"
-            : slug === "website-kosten" || slug === "website-mieten"
-              ? "2026-12-08"
-              : UPDATED_2026_11_16,
+        slug === "website-fuer-gastronomie" || slug === "website-fuer-handwerker"
+          ? "2026-12-09"
+          : "2026-12-08",
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
     {
       url: `${BASE}/projekte`,
-      lastModified: UPDATED_2026_11_16,
+      lastModified: "2026-12-09",
       changeFrequency: "yearly",
       priority: 0.6,
     },
@@ -47,13 +43,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/ki-telefonassistenz`,
-      lastModified: "2026-12-02",
+      lastModified: "2026-12-09",
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${BASE}/individuelle-software`,
-      lastModified: "2026-12-02",
+      lastModified: "2026-12-09",
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -65,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/website-rettung`,
-      lastModified: UPDATED_2026_11_16,
+      lastModified: "2026-12-09",
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -83,7 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${BASE}/projekte/carbon-care`,
-      lastModified: UPDATED_2026_11_17,
+      lastModified: "2026-12-09",
       changeFrequency: "yearly",
       priority: 0.6,
     },

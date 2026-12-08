@@ -39,11 +39,11 @@ const data: ServiceLandingData = {
     items: [
       {
         title: "Bestandsaufnahme",
-        text: "Ich prüfe Technik, Inhalte und Sichtbarkeit Ihrer Seite und zeige, wo die größten Hebel liegen — ehrlich, auch wenn es heißt: hier lohnt sich wenig.",
+        text: "Ich prüfe Technik, Inhalte und Sichtbarkeit Ihrer Seite und zeige Ihnen, welche Änderungen am meisten bringen. Bringt SEO bei Ihnen wenig, sage ich das auch.",
       },
       {
         title: "Priorisierung",
-        text: "Ich lege fest, welche Seiten und Suchintentionen zuerst bearbeitet werden: Snippets, Struktur, Technik, Inhalte — abgestimmt auf Ihr Angebot.",
+        text: "Ich lege fest, welche Seiten und Suchintentionen zuerst bearbeitet werden: Snippets, Struktur, Technik und Inhalte, abgestimmt auf Ihr Angebot.",
       },
       {
         title: "Umsetzung & Kontrolle",
@@ -122,7 +122,7 @@ const data: ServiceLandingData = {
   },
   cta: {
     heading: "Erst sehen, dann optimieren",
-    text: "Kostenlose Erstberatung: Ich schaue mir Ihre Sichtbarkeit an und sage Ihnen, ob und wo SEO bei Ihnen Hebel hat — ehrlich und ohne Verkaufsdruck.",
+    text: "Kostenlose Erstberatung: Ich schaue mir Ihre Sichtbarkeit an und sage Ihnen, ob und an welchen Stellen sich SEO für Sie lohnt.",
   },
   auditHint: true,
   related: {

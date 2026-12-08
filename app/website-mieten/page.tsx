@@ -58,7 +58,7 @@ const data: ServiceLandingData = {
       "Domain ab Tag 1 auf Ihren Namen",
       "Übergabepaket nach 24 Monaten oder Ablöse",
     ],
-    note: "Ehrliche Grenzen: Die betreute Variante gibt es nur für Unternehmen und mit 24 Monaten Mindestlaufzeit. Eine Reaktionszeit garantiere ich nicht. Arbeiten über das Kontingent hinaus berechne ich mit 19 € je angefangene 15 Minuten, vorher abgestimmt. Lizenzen für Fremddienste und Zahlungsgebühren tragen Sie selbst. Die Details zur Ablöse stehen im schriftlichen Angebot.",
+    note: "Betreut gibt es die Website nur für Unternehmen und mit 24 Monaten Mindestlaufzeit. Eine Reaktionszeit garantiere ich nicht. Arbeiten über das Kontingent hinaus berechne ich mit 19 € je angefangene 15 Minuten, vorher abgestimmt. Lizenzen für Fremddienste und Zahlungsgebühren tragen Sie selbst. Die Details zur Ablöse stehen im schriftlichen Angebot.",
   },
   table: rentVsBuyTable,
   afterTable: {

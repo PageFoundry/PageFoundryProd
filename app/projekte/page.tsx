@@ -58,7 +58,7 @@ export default function ProjektePage() {
           </h1>
           <div className="my-8 h-px w-28 bg-gradient-to-r from-pfAccent to-transparent" />
           <p className="max-w-2xl text-base leading-8 text-pfSubtle md:text-lg">
-            Hier stehen die Projekte, die öffentlich dokumentiert sind. Jede Projektseite zeigt Ausgangslage, Aufgabe und Umsetzung, ohne erfundene Zahlen.
+            Diese Kundenprojekte sind öffentlich dokumentiert. Jedes hat eine eigene Seite mit Ausgangslage, Aufgabe und Umsetzung. Zahlen nenne ich dort nur, wenn sie belegt sind.
           </p>
         </div>
       </section>
@@ -86,7 +86,7 @@ export default function ProjektePage() {
 
       <ServiceCTA
         heading="Ein ähnliches Projekt für Ihren Betrieb?"
-        text="In der kostenlosen Erstberatung schauen wir, ob eine Website, eine individuelle Software oder beides für Sie der richtige nächste Schritt ist."
+        text="Erzählen Sie mir im kostenlosen Erstgespräch, wo es in Ihrem Betrieb hakt. Ich sage Ihnen dann, ob eine Website, eine eigene Software oder beides weiterhilft."
         whatsappHref={whatsappHref("Projekte")}
       />
     </div>

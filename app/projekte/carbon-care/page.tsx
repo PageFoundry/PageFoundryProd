@@ -29,7 +29,7 @@ const data: ProjectCaseStudyData = {
     "Rechnungsübersicht mit Beispieldaten. Jede Zeile zeigt die Rechnungsnummer, den Kunden, das Fahrzeug und den Betrag. Rechts kennzeichnet die Spalte „Bezahlt“, welche Rechnungen offen und welche bezahlt sind.",
   situation: {
     label: "Ausgangslage",
-    heading: "0 eigene Web-Systeme.",
+    heading: "Keine Website, Rechnungen von Hand.",
     text: "Carbon Care hatte weder eine eigene Website noch ein Werkzeug für Rechnungen. Angebote und Rechnungen liefen manuell, ohne festen, wiederholbaren Ablauf.",
   },
   task: {
@@ -53,10 +53,10 @@ const data: ProjectCaseStudyData = {
     evidenceSource: "Stand 22.04.2026",
   },
   scopeNote:
-    "Diese Seite zeigt ausschließlich bereits öffentliche und mit Carbon Care abgestimmte Informationen zur Landingpage und zur Rechnungssoftware — keine internen Kundendaten, keine erfundenen Umsatz- oder Conversion-Zahlen und keine PageFoundry-Testimonials.",
+    "Alles auf dieser Seite zur Landingpage und zur Rechnungssoftware ist bereits öffentlich und mit Carbon Care abgestimmt. Interne Kundendaten, Umsatz- oder Conversion-Zahlen und Testimonials für PageFoundry finden Sie hier nicht.",
   cta: {
     heading: "Ein ähnliches Projekt für Ihren Betrieb?",
-    text: "In der kostenlosen Erstberatung schauen wir, ob eine Website, eine individuelle Software oder beides für Sie der richtige nächste Schritt ist.",
+    text: "Brauchen Sie eine Website, eine eigene Anwendung oder beides? Im kostenlosen Erstgespräch gehe ich mit Ihnen durch, was davon zu Ihrem Betrieb passt.",
   },
   whatsappTopic: "Projekt Carbon Care",
   related: {

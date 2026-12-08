@@ -41,7 +41,7 @@ const data: ProjectCaseStudyData = {
     heading: "Statischer Relaunch mit klarer Besucherführung.",
     points: [
       "Direkter Zugang zur digitalen Speisekarte vom Startbild und aus der mobilen Navigation.",
-      "Statische Auslieferung ohne WordPress-Plugin-Stack — keine laufenden Plugin-Updates oder -Konflikte.",
+      "Statische Auslieferung ohne WordPress-Plugin-Stack, also keine laufenden Plugin-Updates oder -Konflikte.",
       "Eigene Karten für Brunchzeiten und allgemeine Öffnungszeiten im Restaurantabschnitt der Startseite.",
     ],
   },
@@ -52,10 +52,10 @@ const data: ProjectCaseStudyData = {
     evidenceSource: "Archiv + Live · 07/2026",
   },
   scopeNote:
-    "Diese Seite zeigt ausschließlich bereits öffentliche und dokumentierte Informationen zum Relaunch — keine internen Kundendaten, keine erfundenen Umsatz- oder Reservierungszahlen und keine PageFoundry-Testimonials.",
+    "Auf dieser Seite steht nur, was zum Relaunch bereits öffentlich dokumentiert ist. Daten aus dem Betrieb des Kunden, Umsatz- oder Reservierungszahlen und Empfehlungen für PageFoundry stehen hier nicht.",
   cta: {
     heading: "Soll Ihre Website auch so überzeugen?",
-    text: "In der kostenlosen Erstberatung schauen wir uns Ihre aktuelle Website an und zeigen die Hebel mit der größten Wirkung.",
+    text: "Im kostenlosen Erstgespräch gehe ich mit Ihnen Ihre jetzige Website durch und zeige Ihnen, wo ich bei einem Relaunch ansetzen würde.",
   },
   whatsappTopic: "Projekt The Loft",
   related: {

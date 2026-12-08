@@ -16,46 +16,46 @@ const data: ServiceLandingData = {
   eyebrow: "Websites für das Handwerk",
   heroHeading: "Website für Handwerker: Leistungen, Einsatzgebiet, Anfrage.",
   heroSubline:
-    "Wer einen Handwerker sucht, will drei Dinge wissen: Machen Sie diese Arbeit, kommen Sie zu mir, und wie erreiche ich Sie? Eine Handwerker-Website muss das in wenigen Sekunden beantworten, auch auf dem Smartphone. Ich baue solche Seiten zum Festpreis und bleibe danach Ihr Ansprechpartner für Änderungen und Betrieb.",
+    "Bevor Interessenten anrufen, suchen sie auf Ihrer Website drei Antworten: ob Sie diese Arbeit übernehmen, ob Sie in ihren Ort kommen und wie man Sie am schnellsten erreicht. Ich baue Handwerker-Websites zum Festpreis, auf denen diese Antworten auch auf dem Handy sofort zu sehen sind. Änderungen und Betrieb übernehme ich danach auf Wunsch ebenfalls.",
   problem: {
     label: "Ausgangslage",
-    heading: "Was auf vielen Handwerker-Websites fehlt.",
+    heading: "Wo Interessenten auf Handwerker-Websites aufgeben.",
     points: [
-      "Die Leistungen stehen in einem Fließtext. Besucher erkennen nicht, ob Sie Sanierung, Reparatur oder Neubau übernehmen, und auch nicht, was Sie ablehnen.",
-      "Das Einsatzgebiet bleibt offen. Ein Interessent aus dem Nachbarort weiß nicht, ob Sie zu ihm kommen.",
-      "Der Kontakt klappt nur zu Bürozeiten. Auf der Baustelle geht niemand ans Telefon, und das Formular fragt Dinge ab, die für eine erste Einschätzung niemand braucht.",
+      "Alle Leistungen stecken in einem langen Absatz. Ob Sie Reparaturen annehmen, nur sanieren oder auch neu bauen, muss sich der Besucher selbst zusammensuchen.",
+      "Kein Wort dazu, in welchen Orten Sie arbeiten. Wer zwei Orte weiter wohnt, fragt im Zweifel beim nächsten Betrieb an.",
+      "Kontakt gibt es nur über das Festnetz zu Bürozeiten oder über ein langes Formular. Während Sie auf der Baustelle stehen, sucht der Interessent schon weiter.",
     ],
   },
   steps: {
     label: "Ablauf",
-    heading: "Von Ihren Aufträgen zur Seitenstruktur.",
+    heading: "Vom Erstgespräch bis zur Abnahme.",
     items: [
       {
-        title: "Aufträge sortieren",
-        text: "Ich bespreche mit Ihnen, welche Arbeiten Sie gern öfter machen, welche Sie ablehnen und in welchen Orten Sie unterwegs sind.",
+        title: "Leistungen klären",
+        text: "Ich frage Sie, welche Aufträge Sie sich öfter wünschen, welche Sie nicht annehmen und wie weit Sie fahren. Daraus ergibt sich, welche Leistungen einen eigenen Abschnitt oder eine eigene Seite bekommen.",
       },
       {
-        title: "Seite bauen",
-        text: "Aus Ihren Angaben und Ihren Fotos von Baustellen und Ergebnissen entsteht die Website. Sie sehen sie über einen Vorschau-Link, bevor sie online geht.",
+        title: "Entwurf zeigen",
+        text: "Mit Ihren Fotos von Baustellen und fertigen Arbeiten setze ich die Seiten um. Den Stand sehen Sie über einen Vorschau-Link, und eine Korrekturrunde ist eingeplant, bevor etwas online geht.",
       },
       {
-        title: "Anfrageweg testen",
-        text: "Ich prüfe Anruf, WhatsApp und Formular auf dem Smartphone. Sie nehmen die Website mit einer Prüfliste ab.",
+        title: "Kontakt testen",
+        text: "Vor dem Start teste ich auf dem Handy Anruf und WhatsApp direkt von der Seite aus, ab Gefunden auch das Kontaktformular. Abgenommen wird mit einer Prüfliste.",
       },
     ],
   },
   included: {
     label: "Umfang",
-    heading: "Was eine Handwerker-Website bei mir enthält.",
+    heading: "Was auf Ihre Handwerker-Website kommt.",
     items: [
-      "Leistungsübersicht mit klaren Grenzen: was Sie machen und was nicht",
-      "Einsatzgebiet mit Orten und Karte",
-      "Anruf, WhatsApp und Kontakt mit einem Fingertipp",
-      "Arbeitsbeispiele mit Ihren eigenen Fotos",
-      "Ab Gefunden: lokale SEO-Grundlage und eingerichtetes Google-Unternehmensprofil",
+      "Leistungen nach Bereichen getrennt, dazu, was Sie nicht übernehmen",
+      "Die Orte, in denen Sie arbeiten, mit Karte",
+      "Anruf- und WhatsApp-Button, auf dem Handy sofort sichtbar",
+      "Fotos Ihrer eigenen Arbeiten statt Bildern aus Bilddatenbanken",
+      "Ab Gefunden: lokale SEO und das eingerichtete Google-Unternehmensprofil",
       "Impressum und Datenschutz eingebunden",
     ],
-    note: "Texte, Bilder, Seitenumfang und spätere Betreuung werden im Angebot festgelegt. Ein Angebotsrechner, ein Kundenportal oder die Anbindung an Ihre Handwerkersoftware sind eigene Vorhaben und nicht in den Stufen enthalten. Ich verspreche weder bestimmte Google-Platzierungen noch feste Anfragezahlen.",
+    note: "Ein Angebotsrechner, ein Kundenportal oder eine Anbindung an Ihre Handwerkersoftware gehören nicht zu den drei Stufen; dafür mache ich Ihnen ein eigenes Angebot. Wer welche Texte und Fotos liefert und ob ich die Seite danach betreue, legt das schriftliche Angebot fest. Mehr Anfragen oder einen bestimmten Platz bei Google sage ich nicht zu.",
   },
   pricing: regionalPricing,
   faq: {
@@ -64,30 +64,30 @@ const data: ServiceLandingData = {
     items: [
       {
         q: "Was kostet eine Website für einen Handwerksbetrieb?",
-        a: "790 € für eine Seite mit bis zu sechs Abschnitten, 1.390 € für bis zu fünf Seiten mit lokaler SEO-Grundlage und Google-Unternehmensprofil, 2.490 € für bis zu zehn Seiten oder fünf Seiten mit Anfrage-Workflow, Terminbuchung oder kleinem Shop. Unternehmen können alternativ betreut starten, ab 190 € Einrichtung plus 49 € im Monat.",
+        a: "Als Kauf kostet Sichtbar 790 € (eine Seite mit bis zu sechs Abschnitten), Gefunden 1.390 € (bis zu fünf Seiten mit lokaler SEO und Google-Unternehmensprofil) und Gebucht 2.490 € (bis zu zehn Inhaltsseiten oder alternativ bis zu fünf Seiten plus genau ein Standardmodul, etwa Terminbuchung, Anfrage-Workflow oder kleiner Shop). Für Unternehmen gibt es jede Stufe auch betreut, Sichtbar zum Beispiel für 190 € Einrichtung und 49 € im Monat über 24 Monate.",
       },
       {
         q: "Welche Stufe passt für Handwerker?",
-        a: "Für einen Betrieb mit einem klaren Schwerpunkt reicht oft Sichtbar. Wer mehrere Leistungsbereiche auf eigenen Seiten zeigen und lokal bei Google auffindbar sein möchte, ist mit Gefunden besser bedient: Dort sind Unterseiten, die lokale SEO-Grundlage und das Google-Unternehmensprofil enthalten.",
+        a: "Hat Ihr Betrieb einen klaren Schwerpunkt, reicht oft Sichtbar. Sollen mehrere Leistungsbereiche eigene Seiten bekommen und wollen Sie in Ihrer Umgebung bei Google gefunden werden, passt Gefunden besser. Dort gehören Unterseiten, lokale SEO und das Google-Unternehmensprofil dazu.",
       },
       {
         q: "Ich habe keine Zeit für Texte und Fotos. Geht das trotzdem?",
-        a: "Ja. Die Inhalte kläre ich mit Ihnen per WhatsApp, Telefon oder schriftlich. Für den Start reichen oft Handyfotos von Baustellen und fertigen Arbeiten. Was ich von Ihnen brauche, halte ich vorab fest.",
+        a: "Ja. Was auf die Seite soll, kläre ich mit Ihnen per WhatsApp, am Telefon oder per E-Mail. Für den Anfang reichen meist Handyfotos von Baustellen und fertigen Arbeiten. Welche Angaben ich von Ihnen brauche, schreibe ich Ihnen vorher auf.",
       },
       {
         q: "Wer nimmt Anrufe an, wenn ich auf der Baustelle bin?",
         a: (
           <>
             Auf Wunsch meine{" "}
-            <Link href="/ki-telefonassistenz" className="text-pfAccent underline underline-offset-4">KI-Telefonassistenz</Link>. Sie nimmt Anrufe in Ihrem Namen an, erfasst Anliegen und Wunschtermin und benachrichtigt Sie sofort. Sie kostet 790 € Einrichtung plus 249 € im Monat mit 300 Gesprächsminuten und ist unabhängig von der Website buchbar.
+            <Link href="/ki-telefonassistenz" className="text-pfAccent underline underline-offset-4">KI-Telefonassistenz</Link>. Während Sie arbeiten, nimmt sie den Anruf in Ihrem Namen an, fragt nach Anliegen und Wunschtermin und benachrichtigt Sie. Die Einrichtung kostet 790 €, der Betrieb 249 € im Monat mit 300 Gesprächsminuten. Sie können die Assistenz auch ohne Website buchen.
           </>
         ),
         aText:
-          "Auf Wunsch meine KI-Telefonassistenz. Sie nimmt Anrufe in Ihrem Namen an, erfasst Anliegen und Wunschtermin und benachrichtigt Sie sofort. Sie kostet 790 € Einrichtung plus 249 € im Monat mit 300 Gesprächsminuten und ist unabhängig von der Website buchbar.",
+          "Auf Wunsch meine KI-Telefonassistenz. Während Sie arbeiten, nimmt sie den Anruf in Ihrem Namen an, fragt nach Anliegen und Wunschtermin und benachrichtigt Sie. Die Einrichtung kostet 790 €, der Betrieb 249 € im Monat mit 300 Gesprächsminuten. Sie können die Assistenz auch ohne Website buchen.",
       },
       {
         q: "Haben Sie eine Referenz aus dem Handwerk?",
-        a: "Öffentlich dokumentiert sind zwei Projekte: Carbon Care (Fahrzeugaufbereitung) mit Landingpage und eigener Rechnungssoftware und The Loft (Gastronomie in Wuppertal). Eine Referenz aus dem Bauhandwerk gibt es derzeit nicht. Ob Ihr Vorhaben passt, kläre ich im Erstgespräch.",
+        a: "Öffentlich dokumentiert habe ich zwei Projekte: die Fahrzeugaufbereitung Carbon Care mit Landingpage und eigener Rechnungssoftware und das Gastronomieprojekt The Loft in Wuppertal. Aus dem Bauhandwerk habe ich bisher keine Referenz. Ob Ihr Vorhaben zu mir passt, sage ich Ihnen im Erstgespräch.",
       },
     ],
   },
@@ -104,7 +104,7 @@ const data: ServiceLandingData = {
   },
   cta: {
     heading: "Erzählen Sie mir von Ihrem Betrieb.",
-    text: "Für eine erste Einschätzung reichen Gewerk, Einsatzgebiet und Ihre bisherige Website, falls es eine gibt. Ich antworte am selben Werktag mit passender Stufe und Preisrahmen.",
+    text: "Nennen Sie mir Ihr Gewerk, die Orte, in denen Sie arbeiten, und den Link zu Ihrer jetzigen Website, falls es eine gibt. Am selben Werktag bekommen Sie eine Antwort mit der Stufe, die ich empfehle, und dem Preisrahmen.",
   },
 };
 

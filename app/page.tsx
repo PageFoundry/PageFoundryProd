@@ -330,7 +330,7 @@ const copy = {
     nextLabel: "Nächster Schritt",
     nextHeading: "Bereit für eine Website, die wirkt?",
     nextText:
-      "In der kostenlosen Erstberatung priorisiere ich die Seiten und Hebel mit der größten Wirkung - ohne Verkaufsgespräch.",
+      "In der kostenlosen Erstberatung lege ich mit Ihnen fest, welche Seiten zuerst kommen und was sie leisten sollen.",
     consultationCta: "Kostenlose Beratung buchen",
     packagesCta: "Pakete ansehen",
     detailLabel: "Im Detail",

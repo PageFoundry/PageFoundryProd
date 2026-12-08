@@ -25,28 +25,28 @@ const data: ServiceLandingData = {
     "Ich analysiere Ihre bestehende Website und kläre, welche Inhalte und Funktionen erhalten bleiben. Für den Neubau gelten dieselben drei Stufen wie für neue Websites: Sichtbar, Gefunden und Gebucht. Sie erhalten eine Vorschau vor der Entscheidung.",
   problem: {
     label: "Das Problem",
-    heading: "Eine schwache Website kostet jeden Tag leise Geld.",
+    heading: "Typische Schwächen älterer Websites.",
     points: [
-      "Besucher verstehen in den ersten Sekunden nicht, was Sie anbieten — und springen ab.",
-      "Auf dem Handy ist die Seite kaum bedienbar, dabei kommt der Großteil der Besucher genau von dort.",
-      "Es gibt keinen klaren nächsten Schritt: kein sichtbarer Anruf-Button, kein einfaches Kontaktformular.",
+      "Wer die Seite öffnet, sieht nicht auf Anhieb, was Sie anbieten, und schließt sie wieder.",
+      "Auf dem Handy ist sie kaum zu bedienen, obwohl viele Besucher genau dort suchen.",
+      "Es fehlt ein klarer Weg zum Kontakt, etwa ein Anruf-Button, der sofort ins Auge fällt.",
     ],
   },
   steps: {
     label: "So funktioniert's",
-    heading: "Vom Audit zur fertigen Seite.",
+    heading: "Von der Analyse zum Neustart.",
     items: [
       {
-        title: "Audit & Vorschau",
-        text: "Ich analysiere Ihre aktuelle Seite und baue eine konkrete Vorher/Nachher-Vorschau — Sie sehen das Ergebnis, bevor Sie sich festlegen.",
+        title: "Analyse & Vorschau",
+        text: "Ich gehe Ihre jetzige Website durch und zeige Ihnen in einer Vorschau, wie die neue aussehen könnte. Entscheiden müssen Sie sich erst danach.",
       },
       {
-        title: "Umsetzung",
-        text: "Ich baue die neue Startseite bzw. Landingpage: klare Struktur, starke erste Sekunde, sauber auf dem Handy, mit eindeutigem Call-to-Action.",
+        title: "Neue Seite bauen",
+        text: "In der vereinbarten Stufe baue ich die Seite neu auf: klar gegliedert, gut lesbar auf dem Handy und mit einem Kontaktweg, den niemand suchen muss.",
       },
       {
-        title: "Live & gefunden",
-        text: "Ich bringe die Seite live, richte lokale Auffindbarkeit (LocalBusiness-SEO) ein und verlinke Impressum und Datenschutz korrekt.",
+        title: "Online gehen",
+        text: "Ich schalte die neue Website frei und binde Impressum und Datenschutz ein. Basis-SEO ist in jeder Stufe enthalten; lokale SEO und das Google-Unternehmensprofil kommen ab Gefunden dazu.",
       },
     ],
   },
@@ -56,10 +56,10 @@ const data: ServiceLandingData = {
     items: [
       "Analyse Ihrer bestehenden Website",
       "Konkrete Vorschau vor der Entscheidung",
-      "Neue Startseite bzw. Landingpage",
-      "Saubere mobile Umsetzung",
-      "Klarer Kontakt-/Anruf-CTA",
-      "Lokale Auffindbarkeit (LocalBusiness-SEO)",
+      "Neubau in der Stufe, die zu Ihrem Umfang passt",
+      "Mobile Umsetzung",
+      "Anruf, WhatsApp und Kontakt gut sichtbar",
+      "Basis-SEO, ab Gefunden lokale SEO",
     ],
     note: "Sichtbar umfasst eine Seite, Gefunden bis zu fünf Seiten. Gebucht umfasst bis zu zehn Inhaltsseiten oder bis zu fünf Seiten mit genau einem Standardmodul. Den Umfang lege ich mit Ihnen vorab fest.",
   },
@@ -70,7 +70,7 @@ const data: ServiceLandingData = {
     items: [
       {
         q: "Sehe ich vorher, wie es aussieht?",
-        a: "Ja. Sie bekommen eine konkrete Vorschau, bevor Sie sich entscheiden — kein Blindkauf.",
+        a: "Ja. Bevor Sie sich entscheiden, sehen Sie eine Vorschau der neuen Seite.",
       },
       {
         q: "Kann ich meine Inhalte und Bilder behalten?",
@@ -78,7 +78,7 @@ const data: ServiceLandingData = {
       },
       {
         q: "Wie lange dauert das?",
-        a: "Ein Neubau geht in der Regel nach rund 10–14 Tagen online — abhängig davon, wie schnell Inhalte und Freigaben da sind.",
+        a: "Ein Neubau ist in der Regel nach rund 10–14 Tagen online. Das Tempo bestimmen vor allem Ihre Inhalte und Freigaben: Je früher sie da sind, desto schneller geht es.",
       },
       {
         q: "Was ist mit laufender Pflege?",
@@ -88,7 +88,7 @@ const data: ServiceLandingData = {
   },
   cta: {
     heading: "Soll ich Ihre bestehende Website prüfen?",
-    text: "In der kostenlosen Erstberatung schaue ich auf Ihre aktuelle Website und zeige die Hebel mit der größten Wirkung — ohne Verkaufsgespräch.",
+    text: "Schicken Sie mir vorab den Link zu Ihrer Website. Im kostenlosen Erstgespräch erfahren Sie, was ich zuerst ändern würde und ob sich ein Neubau überhaupt lohnt.",
   },
   auditHint: true,
   related: {

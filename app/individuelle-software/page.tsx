@@ -26,8 +26,8 @@ const data: ServiceLandingData = {
     label: "Das Problem",
     heading: "Standardsoftware passt selten genau.",
     points: [
-      "Excel-Listen und Zettelwirtschaft wachsen mit dem Betrieb mit — bis niemand mehr den Überblick hat.",
-      "Fertige Standardlösungen bringen viele Funktionen mit, die Sie nicht brauchen, und passen selten exakt zum eigenen Ablauf.",
+      "Excel-Listen und Zettel wachsen mit dem Betrieb, bis keiner mehr weiß, welche Version gilt.",
+      "Fertige Programme haben viele Funktionen, die Sie nie brauchen, und Ihr eigener Ablauf muss sich trotzdem nach dem Programm richten.",
       "Für kleine Betriebe rechnen sich große Warenwirtschafts- oder ERP-Systeme meist nicht.",
     ],
   },
@@ -41,26 +41,26 @@ const data: ServiceLandingData = {
       },
       {
         title: "Konzept & Angebot",
-        text: "Daraus entsteht ein klar umrissener Funktionsumfang mit einem individuellen, transparenten Angebot — vor Projektstart, nicht danach.",
+        text: "Daraus schreibe ich auf, was die Anwendung können soll, und mache Ihnen ein Festpreisangebot. Es steht fest, bevor ich mit der Entwicklung anfange.",
       },
       {
-        title: "Build, Test & Übergabe",
+        title: "Bau, Test & Übergabe",
         text: "Ich entwickle die Anwendung, teste sie mit echten Daten aus Ihrem Betrieb und übergebe sie einsatzbereit, inklusive Einweisung.",
       },
     ],
   },
   included: {
     label: "Leistungsumfang",
-    heading: "Was in einem Software-Projekt steckt — und was nicht.",
+    heading: "Was ein Software-Projekt umfasst und was nicht.",
     items: [
       "Analyse des bestehenden Ablaufs und der benötigten Daten",
       "Individuelles Datenmodell statt starrem Standardformular",
       "Web-Anwendung, nutzbar im Browser ohne lokale Installation",
       "Anbindung an bestehende Werkzeuge, soweit sinnvoll und machbar",
       "Übergabe mit Einweisung und Dokumentation der Bedienung",
-      "Wartung und Weiterentwicklung optional über die Website-Wache",
+      "Betrieb und Wartung nach technischer Einstufung, separat vereinbart",
     ],
-    note: "Ehrliche Grenzen: Individuelle Software ist kein Ersatz für ein vollständiges ERP-System oder eine Buchhaltungssoftware mit Finanzamts-Schnittstelle. Ich baue fokussierte Anwendungen für konkrete Abläufe — Umfang und technische Grenzen kläre ich vorab gemeinsam.",
+    note: "Eine Anwendung von mir ersetzt kein vollständiges ERP-System und keine Buchhaltungssoftware mit Schnittstelle zum Finanzamt. Ich baue Werkzeuge für einzelne, klar umrissene Abläufe. Was dazugehört und wo die technischen Grenzen liegen, kläre ich mit Ihnen vor dem Angebot.",
   },
   pricing: {
     label: "Kalkulation",
@@ -93,7 +93,7 @@ const data: ServiceLandingData = {
     items: [
       {
         q: "Was kostet individuelle Software?",
-        a: "Das hängt vom Funktionsumfang ab. Festpreisprojekte starten ab 2.500 € — im kostenlosen Erstgespräch kläre ich Ihren Bedarf und Sie bekommen danach ein konkretes, verbindliches Angebot.",
+        a: "Das hängt davon ab, was die Anwendung können muss. Festpreisprojekte beginnen bei 2.500 €. Nach dem kostenlosen Erstgespräch nenne ich Ihnen den Festpreis schriftlich.",
       },
       {
         q: "Gibt es ein Beispiel aus der Praxis?",
@@ -101,7 +101,7 @@ const data: ServiceLandingData = {
       },
       {
         q: "Ersetzt das ein ERP-System oder eine Buchhaltungssoftware?",
-        a: "Nein. Ich baue fokussierte Anwendungen für konkrete Abläufe wie Rechnungen oder interne Datenpflege — keine vollständige Finanzbuchhaltung mit Finanzamts-Anbindung. Ob das für Ihren Fall passt, kläre ich ehrlich im Erstgespräch.",
+        a: "Nein. Ich entwickle Anwendungen für einzelne Abläufe wie Rechnungen oder die interne Datenpflege, aber keine komplette Finanzbuchhaltung mit Anbindung ans Finanzamt. Ob das für Ihren Fall reicht, sage ich Ihnen im Erstgespräch.",
       },
       {
         q: "Wie lange dauert ein Software-Projekt?",
@@ -109,13 +109,13 @@ const data: ServiceLandingData = {
       },
       {
         q: "Übernehmen Sie auch die spätere Pflege?",
-        a: "Auf Wunsch ja — über die Website-Wache mit Überwachung, kleinen Anpassungen und Updates nach Absprache.",
+        a: "Auf Wunsch ja. Wie Betrieb und Pflege aussehen, hängt von der Technik der Anwendung ab. Das vereinbare ich mit Ihnen nach einer technischen Einstufung gesondert.",
       },
     ],
   },
   cta: {
     heading: "Welchen Ablauf darf ich für Sie vereinfachen?",
-    text: "In der kostenlosen Erstberatung schaue ich mir Ihren aktuellen Ablauf an und sage Ihnen ehrlich, ob und wie sich eine eigene Anwendung lohnt.",
+    text: "In der kostenlosen Erstberatung sehe ich mir Ihren heutigen Ablauf an. Danach wissen Sie, ob sich eine eigene Anwendung für Sie rechnet und in welchem Preisrahmen sie liegen würde.",
   },
   consultationHref: "/consultation?package=request_offer",
   references: {
