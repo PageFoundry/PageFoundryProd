@@ -16,23 +16,30 @@ const scopeShort: Record<string, string> = {
 
 const purchaseTotal = (stage: (typeof websiteStages)[number]) => formatEuro(stage.purchase + MONTHS * OPERATION_MONTHLY);
 const managedTotal = (stage: (typeof websiteStages)[number]) => formatEuro(stage.setup + MONTHS * stage.monthly);
-const laterRate = (stage: (typeof websiteStages)[number]) =>
-  stage.id === "sichtbar" ? `${formatEuro(stage.later)}/Monat` : `${formatEuro(stage.later)}/Monat, ${stage.laterChanges}`;
+// Year 1 = purchase price or setup plus twelve monthly payments; year 2 = twelve monthly payments.
+const purchaseFirstYear = (stage: (typeof websiteStages)[number]) => formatEuro(stage.purchase + 12 * OPERATION_MONTHLY);
+const managedFirstYear = (stage: (typeof websiteStages)[number]) => formatEuro(stage.setup + 12 * stage.monthly);
+const managedSecondYear = (stage: (typeof websiteStages)[number]) => formatEuro(12 * stage.monthly);
+const laterRate = (stage: (typeof websiteStages)[number]) => `${formatEuro(stage.later)}/Monat, ${stage.laterChanges}`;
 
 export const costTable: NonNullable<ServiceLandingData["table"]> = {
-  heading: "Was die drei Stufen über 24 Monate kosten.",
-  caption: "Kosten der Website-Stufen Sichtbar, Gefunden und Gebucht bei Kauf und bei Betreuung",
+  heading: "Was die drei Stufen pro Jahr kosten.",
+  caption: "Kosten der Website-Stufen Sichtbar, Gefunden und Gebucht pro Jahr, bei Kauf mit Betrieb und bei Betreuung",
   columns,
   rows: [
     { label: "Umfang", cells: cells((stage) => scopeShort[stage.id]) },
     { label: "Kauf, einmalig", cells: cells((stage) => formatEuro(stage.purchase)) },
+    { label: "Kauf plus Betrieb, 1. Jahr", cells: cells(purchaseFirstYear) },
+    { label: "Kauf plus Betrieb, ab dem 2. Jahr", cells: cells(() => `${formatEuro(12 * OPERATION_MONTHLY)}/Jahr`) },
     { label: `Kauf plus Betrieb (${formatEuro(OPERATION_MONTHLY)}/Monat), Summe über 24 Monate`, cells: cells(purchaseTotal) },
     { label: "Betreut: Einrichtung + Monatsbeitrag", cells: cells((stage) => `${formatEuro(stage.setup)} + ${formatEuro(stage.monthly)}/Monat`) },
+    { label: "Betreut, 1. Jahr", cells: cells(managedFirstYear) },
+    { label: "Betreut, 2. Jahr", cells: cells(managedSecondYear) },
     { label: "Betreut, Summe über 24 Monate", cells: cells(managedTotal) },
     { label: "Betreut: enthaltene Änderungen pro Monat", cells: cells((stage) => stage.changes) },
-    { label: "Betreut ab Monat 25", cells: cells((stage) => `${formatEuro(stage.later)}/Monat`) },
+    { label: "Betreut ab Monat 25", cells: cells(laterRate) },
   ],
-  note: `Rechenbeispiele aus meinen veröffentlichten Preisen. Betrieb umfasst Hosting, Domain, SSL, Backups, Überwachung und Bericht; Änderungen rechne ich dort nach Aufwand ab, 19 € je angefangene 15 Minuten. Die betreute Variante gibt es nur für Unternehmen, mit 24 Monaten Mindestlaufzeit. ${taxNoteDe} Lizenzen für Fremddienste und Zahlungsgebühren tragen Sie selbst.`,
+  note: `Rechenbeispiele aus meinen veröffentlichten Preisen. 1. Jahr heißt: Kaufpreis oder Einrichtung plus zwölf Monatsbeiträge. Betrieb umfasst Hosting, Domain, SSL, Backups, Überwachung und Bericht; Änderungen rechne ich dort nach Aufwand ab, 19 € je angefangene 15 Minuten. Die betreute Variante gibt es nur für Unternehmen, mit 24 Monaten Mindestlaufzeit. ${taxNoteDe} Lizenzen für Fremddienste und Zahlungsgebühren tragen Sie selbst.`,
 };
 
 export const rentVsBuyTable: NonNullable<ServiceLandingData["table"]> = {
@@ -48,7 +55,7 @@ export const rentVsBuyTable: NonNullable<ServiceLandingData["table"]> = {
     { label: "Zum Vergleich: Kauf, einmalig", cells: cells((stage) => formatEuro(stage.purchase)) },
     { label: `Zum Vergleich: Kauf plus Betrieb (${formatEuro(OPERATION_MONTHLY)}/Monat), Summe über 24 Monate`, cells: cells(purchaseTotal) },
   ],
-  note: `Bei Sichtbar liegen beide Wege über 24 Monate fast gleichauf. Bei Gefunden und Gebucht ist der Kauf mit Betrieb in Summe günstiger; die betreute Variante verteilt die Kosten und enthält jeden Monat ein Änderungskontingent. Wenn Sie das Budget für den Kauf haben und selten etwas ändern, ist Kaufen meist die bessere Wahl. Wenn Sie klein starten und Änderungen laufend abgeben möchten, passt die Betreuung. ${taxNoteDe}`,
+  // The explanation below the table lives in the page's afterTable section ("Mieten oder kaufen: was sich für wen lohnt.").
 };
 
 export const stageOffers = websiteStages.map((stage) => ({

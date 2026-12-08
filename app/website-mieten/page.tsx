@@ -2,11 +2,15 @@ import ServiceLanding, { type ServiceLandingData } from "@/components/landing/Se
 import JsonLd, { getServiceSchema } from "@/components/JsonLd";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import { rentVsBuyTable } from "@/lib/seo/costTables";
+import { taxNoteDe } from "@/lib/websitePricing";
 
 const TITLE = "Website mieten";
 const META_TITLE = "Website mieten: 190 € + 49 €/Monat, später Ihr Eigentum";
 const DESCRIPTION =
-  "Website mieten statt kaufen: Domain ab Tag 1 auf Ihren Namen, nach 24 Monaten gehört die Website Ihnen. Für Unternehmen ab 190 € Einrichtung + 49 €/Monat.";
+  "Website oder Homepage mieten statt kaufen: Domain ab Tag 1 auf Ihren Namen, nach 24 Monaten gehört sie Ihnen. Für Unternehmen ab 190 € Einrichtung + 49 €/Monat.";
+
+// The euro amounts in the decision section are worked out from src/lib/websitePricing.ts (check: tools/paket2_zahlen.py in the SEO folder).
+// The table computes its own from the same data; update the prose by hand when prices change.
 const PATH = "/website-mieten";
 
 export const metadata = createPageMetadata({ path: PATH, title: META_TITLE, description: DESCRIPTION, locale: "de_DE" });
@@ -15,7 +19,7 @@ const data: ServiceLandingData = {
   eyebrow: "Betreute Website · nur für Unternehmen",
   heroHeading: "Website mieten. Nach 24 Monaten gehört sie Ihnen.",
   heroSubline:
-    "Wer eine Website mieten möchte, will klein starten und die Technik abgeben. Dafür gibt es bei mir die betreute Variante: eine kleine Einrichtung, ein fester Monatsbeitrag über 24 Monate, Hosting und Änderungen inklusive. Anders als bei einer reinen Miete läuft die Domain ab dem ersten Tag auf Ihren Namen, und nach 24 Monaten gehört die Website Ihnen.",
+    "Wer eine Website oder Homepage mieten möchte, will meist klein starten und sich nicht selbst um Technik und Änderungen kümmern. Dafür gibt es bei mir die betreute Variante: eine kleine Einrichtung, danach ein fester Monatsbeitrag über 24 Monate, Hosting und Änderungen inklusive. Anders als bei einer reinen Miete läuft die Domain ab dem ersten Tag auf Ihren Namen, und nach 24 Monaten gehört die Website Ihnen. Wer zwei Jahre lang zahlt, soll danach nicht ohne Website dastehen.",
   problem: {
     label: "Prüfpunkte",
     heading: "Drei Fragen, die Sie vor jedem Mietvertrag stellen sollten.",
@@ -57,6 +61,36 @@ const data: ServiceLandingData = {
     note: "Ehrliche Grenzen: Die betreute Variante gibt es nur für Unternehmen und mit 24 Monaten Mindestlaufzeit. Eine Reaktionszeit garantiere ich nicht. Arbeiten über das Kontingent hinaus berechne ich mit 19 € je angefangene 15 Minuten, vorher abgestimmt. Lizenzen für Fremddienste und Zahlungsgebühren tragen Sie selbst. Die Details zur Ablöse stehen im schriftlichen Angebot.",
   },
   table: rentVsBuyTable,
+  afterTable: {
+    heading: "Mieten oder kaufen: was sich für wen lohnt.",
+    paragraphs: [
+      "Verglichen mit Kauf mit Betrieb ist die Betreuung bei Sichtbar die günstigere Rechnung. Über 24 Monate kostet sie 1.366 € statt 1.390 € für Kauf mit Betrieb. Ab Monat 25 kosten beide Wege 25 € im Monat, der Abstand von 24 € bleibt also. In den ersten 24 Monaten sind außerdem zwei Änderungen pro Monat enthalten.",
+      "Bei Gefunden und Gebucht ist Kauf mit Betrieb zunächst günstiger: über 24 Monate um 296 € (Gefunden) beziehungsweise 556 € (Gebucht). Dafür enthält die Betreuung jeden Monat Zeit für Änderungen. Beim Betrieb bezahlen Sie Änderungen nach Aufwand: 19 € für jede angefangene Viertelstunde. Fallen in 24 Monaten mehr als 15 solcher Viertelstunden an (Gefunden) oder mehr als 29 (Gebucht), ist die Betreuung günstiger. Das gilt, solange die Änderungen ins Kontingent des jeweiligen Monats passen.",
+      "Ab Monat 25 kostet die Betreuung 14 € (Gefunden) beziehungsweise 34 € (Gebucht) im Monat mehr als der Betrieb. Dafür sind 15 beziehungsweise 30 Minuten Änderungen enthalten; nach Aufwand wären das 19 € oder 38 €.",
+    ],
+    lists: [
+      {
+        title: "Kaufen passt, wenn",
+        style: "plain",
+        items: [
+          "Sie das Budget für den Kaufpreis haben,",
+          "Sie selten etwas ändern lassen,",
+          "Sie keine Mindestlaufzeit möchten: Den Betrieb kündigen Sie jederzeit mit einem Monat Frist,",
+          "Sie die Website privat nutzen, denn die Betreuung gibt es nur für Unternehmen.",
+        ],
+      },
+      {
+        title: "Mieten passt, wenn",
+        style: "plain",
+        items: [
+          "Sie als Unternehmen mit 190 €, 390 € oder 790 € starten möchten statt mit dem vollen Kaufpreis,",
+          "Sie Öffnungszeiten, Angebote oder Bilder regelmäßig ändern lassen,",
+          "Sie jeden Monat denselben Betrag zahlen möchten.",
+        ],
+      },
+    ],
+    closing: [taxNoteDe],
+  },
   faq: {
     label: "FAQ",
     heading: "Website mieten: häufige Fragen.",
