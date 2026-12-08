@@ -53,7 +53,7 @@ const data: ServiceLandingData = {
     heading: "Was den Preis verändert.",
     points: [
       "Umfang. Eine Onepage mit bis zu sechs Abschnitten ist schneller geplant und gebaut als fünf oder zehn Unterseiten. Jede weitere Seite braucht eigenen Inhalt, Gestaltung und eine Prüfung auf dem Handy.",
-      "Funktionen. Ein Kontaktformular gehört immer dazu. Ein Modul wie Terminbuchung, Anfrage-Workflow oder ein kleiner Shop bis 20 Produkte ohne Varianten macht daraus die Stufe Gebucht. Die Terminbuchung baue ich selbst, ohne Drittanbieter und ohne Lizenzkosten. Mehrere Sprachen, ein Shop mit Varianten oder Schnittstellen zu anderen Programmen sind in den Stufen nicht beschrieben. Ob und wie das geht, kläre ich im Erstgespräch.",
+      "Funktionen. Kontakt per WhatsApp, Anruf und Karte gehört immer dazu, ein Kontaktformular ab Gefunden. Ein Modul wie Terminbuchung, Anfrage-Workflow oder ein kleiner Shop bis 20 Produkte ohne Varianten macht daraus die Stufe Gebucht. Die Terminbuchung baue ich selbst, ohne Drittanbieter und ohne Lizenzkosten. Mehrere Sprachen, ein Shop mit Varianten oder Schnittstellen zu anderen Programmen sind in den Stufen nicht beschrieben. Ob und wie das geht, kläre ich im Erstgespräch.",
       "Arbeit außerhalb des Angebots. Der Festpreis gilt für den beschriebenen Umfang mit einer Korrekturrunde. Kommt etwas dazu, das nicht im Angebot steht, etwa eine zweite Korrekturrunde, stimme ich das vorher mit Ihnen ab und rechne 19 € je angefangene 15 Minuten.",
     ],
     note: "Gute Vorbereitung senkt den Festpreis nicht, aber sie beschleunigt den Start. Klären Sie deshalb früh, wer Texte und Fotos liefert; das steht im Angebot. Sind beide früh da, ist die Website nach rund 10–14 Tagen online, abhängig von Inhalten und Freigaben.",
@@ -108,7 +108,7 @@ const data: ServiceLandingData = {
       ],
     },
     closing: [
-      "PageFoundry gehört in die mittlere Spalte, denn ich arbeite allein. Nach dem Kauf gehört Ihnen die Website. In der Betreuung gehört sie Ihnen nach 24 Monaten oder nach einer Ablöse, und die Domain läuft dort ab dem ersten Tag auf Ihren Namen. Für ein großes Projekt mit vielen Beteiligten ist eine Agentur oft die bessere Wahl.",
+      "PageFoundry gehört in die mittlere Spalte, denn ich arbeite allein. Nach dem Kauf gehört Ihnen die Website. In der Betreuung geht sie nach 24 Monaten oder mit einer Ablöse in Ihr Eigentum über, und die Domain läuft dort ab dem ersten Tag auf Ihren Namen. Für ein großes Projekt mit vielen Beteiligten ist eine Agentur oft die bessere Wahl.",
     ],
   },
   faq: {
