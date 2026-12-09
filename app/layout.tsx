@@ -62,6 +62,7 @@ const footerLinkGroups = [
       { label: "Individuelle Software", href: "/individuelle-software" },
       { label: "Website-Wache", href: "/website-wache" },
       { label: "Projekte", href: "/projekte" },
+      { label: "Now", href: "/now" },
       { label: "KI-Sichtbarkeits-Check", href: "https://audit.pagefoundry.de" },
     ],
   },

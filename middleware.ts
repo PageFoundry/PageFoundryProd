@@ -29,6 +29,7 @@ const GERMAN_ONLY_PATHS = new Set([
   "/website-fuer-handwerker",
   "/website-fuer-gastronomie",
   "/webdesign-wuppertal",
+  "/now",
 ]);
 
 export const FORCED_LANG_HEADER = "x-pf-forced-lang";
