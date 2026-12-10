@@ -6,7 +6,7 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 // Stand der Seite: bei jeder Aktualisierung hier und in app/sitemap.ts ändern.
 const STAND = "9. Dezember 2026";
 const STAND_KURZ = "09.12.2026";
-const STAND_ISO = "2026-12-09";
+const STAND_ISO = "2026-12-09T01:26:00+01:00"; // mit Uhrzeit: Google verlangt bei ProfilePage.dateModified eine DateTime
 
 const TITLE = "Now: Woran Fabian Franke gerade arbeitet";
 const DESCRIPTION =
